@@ -43,7 +43,7 @@
               type="button"
               role="tab"
               aria-selected="${on}"
-              data-milestone="${m.id}"
+              data-milestone="${esc(m.id)}"
               class="text-left p-4 border transition-all ${
                 on
                   ? 'bg-ink text-ivory border-ink'
@@ -99,7 +99,7 @@
       const sh = box('sheets');
 
       return `
-        <svg viewBox="0 0 460 176" class="w-full h-auto block" role="img" aria-label="Interactive Fynn AI n8n system architecture diagram">
+        <svg viewBox="0 0 460 176" class="w-full h-auto block" role="group" aria-label="Interactive Fynn AI n8n system architecture diagram">
           <defs>
             <marker id="arr-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
               <path d="M0 1.5 L8 5 L0 8.5 z" fill="#B88E35" />
@@ -168,7 +168,7 @@
                 return `
                   <button
                     type="button"
-                    data-fynn-cmd="${s.id}"
+                    data-fynn-cmd="${esc(s.id)}"
                     aria-pressed="${on}"
                     class="px-2.5 py-1 font-mono text-[11px] border transition-colors ${
                       on ? 'bg-ink text-ivory border-ink' : 'bg-paper text-ink border-rule hover:border-golddark'
@@ -186,7 +186,7 @@
             <div class="p-3 bg-ivory border-l-2 border-gold space-y-1">
               <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px]">
                 <span class="text-golddark font-bold">COMPONENT: ${esc(activeNode.name.toUpperCase())}</span>
-                <span class="text-muted">LINKS: ${esc(activeNode.connectsTo.join(' · '))}</span>
+                <span class="text-muted">LINKS: ${esc((activeNode.connectsTo || []).map((id) => SITE_CONTENT.fynnNodes[id]?.name || id).join(' · '))}</span>
               </div>
               <p class="text-xs text-ink font-medium">${esc(activeNode.role)}</p>
               <p class="text-[11px] text-slatewarm leading-relaxed">${esc(activeNode.detail)}</p>
@@ -237,7 +237,7 @@
                 return `
                   <button
                     type="button"
-                    data-ex-stage="${st.id}"
+                    data-ex-stage="${esc(st.id)}"
                     aria-pressed="${on}"
                     class="p-2 border text-left transition-colors ${
                       on ? 'bg-ink text-ivory border-ink' : 'bg-paper text-ink border-rule hover:border-golddark'
@@ -334,7 +334,7 @@
                 return `
                   <button
                     type="button"
-                    data-lifeos-cmd="${f.id}"
+                    data-lifeos-cmd="${esc(f.id)}"
                     aria-pressed="${on}"
                     class="px-2.5 py-1 border font-mono text-[11px] transition-colors ${
                       on
@@ -381,8 +381,8 @@
     }
 
     function renderKnnInteractive(project) {
-      const liveUrl = (project && project.liveUrl) || 'https://flooring-recommender-knn.streamlit.app/';
-      const embedUrl = `${liveUrl}?embed=true`;
+      const liveUrl = safeUrl(project?.liveUrl) || 'https://flooring-recommender-knn.streamlit.app/';
+      const embedSrc = embedUrl(liveUrl);
       const isLive = state.knnViewMode === 'live';
 
       const modeHeader = `
@@ -465,7 +465,7 @@
                   </p>
                 </div>
                 <iframe
-                  src="${esc(embedUrl)}"
+                  src="${esc(embedSrc)}"
                   title="Flooring Recommender KNN — Live Streamlit App"
                   loading="lazy"
                   class="relative z-10 w-full h-[460px] border-0 bg-paper"
@@ -493,7 +493,7 @@
       const k = state.knnK;
 
       /* Fit StandardScaler dynamically across all 26 flooring materials */
-      const nTotal = points.length;
+      const nTotal = points.length || 1;
       const costMean = points.reduce((acc, p) => acc + p.cost, 0) / nTotal;
       const mMean = points.reduce((acc, p) => acc + p.m, 0) / nTotal;
       const costStd = Math.sqrt(points.reduce((acc, p) => acc + Math.pow(p.cost - costMean, 2), 0) / nTotal) || 1;
@@ -532,7 +532,7 @@
                   return `
                     <button
                       type="button"
-                      data-knn-preset="${pr.id}"
+                      data-knn-preset="${esc(pr.id)}"
                       aria-pressed="${on}"
                       class="px-2.5 py-1 border font-mono text-[10.5px] transition-colors ${
                         on ? 'bg-ink text-ivory border-ink' : 'bg-paper text-ink border-rule hover:border-golddark'
@@ -551,7 +551,7 @@
                   (kv) => `
                   <button
                     type="button"
-                    data-knn-k="${kv}"
+                    data-knn-k="${esc(kv)}"
                     aria-pressed="${kv === k}"
                     class="px-2 py-0.5 font-mono text-[10.5px] ${kv === k ? 'bg-gold text-ink font-bold' : 'text-slatewarm hover:text-ink'}"
                   >
@@ -573,7 +573,7 @@
               <line x1="42" y1="176" x2="364" y2="176" stroke="#151412" stroke-width="1.2" />
               <line x1="42" y1="20" x2="42" y2="176" stroke="#151412" stroke-width="1.2" />
               <text x="202" y="196" text-anchor="middle" fill="#6E685E" font-family="Space Mono" font-size="8.2">EST. INSTALLED COST MIDPOINT (Rp310k – Rp1.24M / m²) →</text>
-              <text x="14" y="100" text-anchor="middle" fill="#6E685E" font-family="Space Mono" font-size="8.2" transform="rotate(-90 14 100)">MAINTENANCE M (4–10) →</text>
+              <text x="14" y="100" text-anchor="middle" fill="#6E685E" font-family="Space Mono" font-size="8.2" transform="rotate(-90 14 100)">MAINTENANCE SCORE (HIGHER = EASIER) →</text>
 
               <!-- 1.10x Budget Ceiling Line -->
               <line x1="${ceilX}" y1="22" x2="${ceilX}" y2="176" stroke="#876217" stroke-width="1.2" stroke-dasharray="4 3" />
@@ -624,7 +624,7 @@
                 <p class="font-mono text-[10px] text-golddark font-bold">
                   PASSED FILTER: ${eligiblePoints.length} / ${points.length} · TOP ${nearest.length} NEAREST
                 </p>
-                <span class="font-mono text-[9.5px] text-muted">LIVE 26-MATERIAL DATASET</span>
+                <span class="font-mono text-[9.5px] text-muted">26 MATERIALS · COST = MATERIAL + LABOR + ADHESIVE MIDPOINTS</span>
               </div>
               <div class="space-y-1.5">
                 ${nearest
@@ -672,7 +672,8 @@
 
     function renderProjectDeck() {
       const projects = SITE_CONTENT.projects;
-      const p = projects[state.projectIndex];
+      const p = projects[state.projectIndex] || projects[(state.projectIndex = 0)];
+      if (!p) return;
       document.getElementById('deckCounter').textContent = `0${state.projectIndex + 1} / 0${projects.length}`;
 
       document.getElementById('projectIndexStrip').innerHTML = projects
@@ -683,7 +684,7 @@
               type="button"
               role="tab"
               aria-selected="${active}"
-              data-select-project="${idx}"
+              data-select-project="${esc(idx)}"
               class="group text-left p-3.5 border transition-all ${
                 active
                   ? 'bg-ink text-ivory border-ink'
@@ -748,14 +749,14 @@
               <div class="pt-3 border-t border-rule flex flex-wrap items-center gap-4">
                 <button
                   type="button"
-                  data-open-drawer="${p.id}"
+                  data-open-drawer="${esc(p.id)}"
                   class="chamfer px-5 py-2.5 bg-ink text-ivory font-mono text-xs hover:bg-golddark transition-colors"
                 >
                   Full 12-Point Case Study →
                 </button>
                 <button
                   type="button"
-                  data-jump-dep="${p.id}"
+                  data-jump-dep="${esc(p.id)}"
                   class="px-3.5 py-2 border border-rule bg-paper font-mono text-xs text-ink hover:border-golddark hover:text-golddark transition-colors"
                 >
                   Inspect Stack Map
@@ -777,6 +778,7 @@
     function renderDependencyMap(restoreFocusId = null) {
       const mapKeys = Object.keys(SITE_CONTENT.dependencyMaps);
       const currentMap = SITE_CONTENT.dependencyMaps[state.depProjectId] || SITE_CONTENT.dependencyMaps['fynn-ai'];
+      if (!currentMap?.nodes?.length) return;
       if (!currentMap.nodes.some((n) => n.id === state.depNodeId)) {
         state.depNodeId = currentMap.nodes[0].id;
       }
@@ -797,7 +799,7 @@
           return `
             <button
               type="button"
-              data-dep-proj="${key}"
+              data-dep-proj="${esc(key)}"
               aria-pressed="${on}"
               class="px-3 py-1.5 border font-mono text-[11px] transition-colors ${
                 on ? 'bg-ink text-ivory border-ink' : 'bg-paper/90 text-slatewarm border-rule hover:border-golddark hover:text-ink'
@@ -839,7 +841,7 @@
             <span>CENTRAL HUB: <strong class="text-ink">${esc(currentMap.projectName.toUpperCase())}</strong></span>
             <span>GOLD LINES = ACTIVE DEPENDENCIES</span>
           </div>
-          <svg viewBox="0 0 540 370" class="w-full h-auto block bg-ivory/70 border border-rule" role="img" aria-label="Technology dependency map for ${esc(currentMap.projectName)}">
+          <svg viewBox="0 0 540 370" class="w-full h-auto block bg-ivory/70 border border-rule" role="group" aria-label="Technology dependency map for ${esc(currentMap.projectName)}">
             <ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="#DCD5C7" stroke-width="1" stroke-dasharray="3 4" />
 
             ${edges
@@ -886,7 +888,7 @@
                 const w = Math.max(106, n.name.length * 6.8 + 20);
                 return `
                   <g
-                    data-dep-node="${n.id}"
+                    data-dep-node="${esc(n.id)}"
                     tabindex="0"
                     role="button"
                     aria-pressed="${hot}"
@@ -927,7 +929,7 @@
                 return `
                   <button
                     type="button"
-                    data-dep-node="${n.id}"
+                    data-dep-node="${esc(n.id)}"
                     class="w-full px-4 py-3 text-left flex items-center justify-between gap-3 transition-colors ${
                       hot ? 'bg-goldtint/70 text-ink' : 'hover:bg-ivory text-slatewarm'
                     }"
@@ -966,7 +968,7 @@
                        ${siblingNodes
                          .map(
                            (sn) => `
-                           <button type="button" data-dep-node="${sn.id}" class="px-2 py-0.5 bg-goldtint border border-gold/50 font-mono text-[10px] text-ink hover:bg-ink hover:text-ivory transition-colors">
+                           <button type="button" data-dep-node="${esc(sn.id)}" class="px-2 py-0.5 bg-goldtint border border-gold/50 font-mono text-[10px] text-ink hover:bg-ink hover:text-ivory transition-colors">
                              ↔ ${esc(sn.name)}
                            </button>
                          `
@@ -991,7 +993,7 @@
               return `
                 <button
                   type="button"
-                  data-dep-node="${n.id}"
+                  data-dep-node="${esc(n.id)}"
                   class="px-2 py-1 border font-mono text-[10px] transition-colors ${
                     hot ? 'bg-ink text-ivory border-ink' : 'bg-ivory text-slatewarm border-rule hover:border-golddark'
                   }"
@@ -1005,7 +1007,7 @@
       `;
 
       if (restoreFocusId && state.depView === 'map') {
-        const target = document.querySelector(`#depMapWrap g[data-dep-node="${restoreFocusId}"]`);
+        const target = [...document.querySelectorAll('#depMapWrap g[data-dep-node]')].find((el) => el.dataset.depNode === restoreFocusId);
         if (target) target.focus();
       }
     }
@@ -1060,7 +1062,7 @@
                 ${
                   state.abstractOpen
                     ? `<div class="px-4 pb-4 pt-2 border-t border-rule text-xs sm:text-sm text-slatewarm leading-relaxed panel-enter">
-                         ${esc(pub.abstractPlaceholder)}
+                         ${esc(pub.abstract)}
                        </div>`
                     : ''
                 }
@@ -1143,6 +1145,7 @@
     /* Section 07: Currently Exploring (Orbital + Neural Branch) */
     function renderExploreReadout(restoreTreeFocusId = null) {
       const item = SITE_CONTENT.exploring.find((x) => x.id === state.activeExploreId) || SITE_CONTENT.exploring[0];
+      if (!item) return;
       document.getElementById('exploreIndex').textContent = `NODE ${item.code} / 04`;
       document.getElementById('exploreTitle').textContent = item.label;
       document.getElementById('exploreDesc').textContent = item.desc;
@@ -1157,7 +1160,7 @@
             (rel) => `
             <button
               type="button"
-              data-explore-pick="${rel.id}"
+              data-explore-pick="${esc(rel.id)}"
               class="px-2 py-0.5 bg-goldtint/80 border border-gold/40 font-mono text-[10px] text-ink hover:bg-ink hover:text-ivory transition-colors"
             >
               ↔ ${esc(rel.label)}
@@ -1194,7 +1197,7 @@
           return `
             <button
               type="button"
-              data-jump-project="${projIdx}"
+              data-jump-project="${esc(projIdx)}"
               class="px-3 py-1.5 border border-rule bg-ivory font-mono text-[11px] text-ink hover:border-golddark hover:text-golddark transition-colors"
             >
               ${esc(proj.index)} · ${esc(proj.shortTitle)} →
@@ -1209,7 +1212,7 @@
           return `
             <button
               type="button"
-              data-explore-pick="${node.id}"
+              data-explore-pick="${esc(node.id)}"
               aria-pressed="${on}"
               class="px-2.5 py-2 border font-mono text-[11px] text-center transition-colors ${
                 on ? 'bg-ink text-ivory border-ink' : 'bg-paper text-ink border-rule hover:border-golddark'
@@ -1241,7 +1244,7 @@
       const activeHub = hubs.find((h) => h.children.includes(activeId));
 
       document.getElementById('neuralTreeSvgMount').innerHTML = `
-        <svg viewBox="0 0 540 310" class="w-full h-auto block" role="img" aria-label="Neural branch visualization of four exploration domains">
+        <svg viewBox="0 0 540 310" class="w-full h-auto block" role="group" aria-label="Neural branch visualization of four exploration domains">
           ${hubs
             .map((h) => {
               const hot = activeHub && activeHub.id === h.id;
@@ -1298,7 +1301,7 @@
               const hot = t.id === activeId;
               const rel = relatedSet.has(t.id);
               return `
-                <g data-explore-pick="${t.id}" tabindex="0" role="button" aria-label="Inspect ${esc(t.label)}" class="cursor-pointer">
+                <g data-explore-pick="${esc(t.id)}" tabindex="0" role="button" aria-label="Inspect ${esc(t.label)}" class="cursor-pointer">
                   <rect x="${pos.x - 6}" y="${pos.y - 19}" width="162" height="38" fill="${hot ? '#151412' : rel ? '#F5EDD8' : '#FFFFFF'}" stroke="${hot || rel ? '#B88E35' : '#DCD5C7'}" stroke-width="${hot ? '2' : rel ? '1.5' : '1.2'}" />
                   <circle cx="${pos.x + 8}" cy="${pos.y}" r="3.5" fill="${hot || rel ? '#B88E35' : '#BFB6A4'}" />
                   <text x="${pos.x + 20}" y="${pos.y + 3.5}" fill="${hot ? '#F9F7F2' : '#151412'}" font-family="Space Mono" font-size="10" font-weight="700">${esc(t.label)}</text>
@@ -1310,7 +1313,7 @@
       `;
 
       if (restoreFocusId) {
-        const el = document.querySelector(`#neuralTreeSvgMount g[data-explore-pick="${restoreFocusId}"]`);
+        const el = [...document.querySelectorAll('#neuralTreeSvgMount g[data-explore-pick]')].find((n) => n.dataset.explorePick === restoreFocusId);
         if (el) el.focus();
       }
     }
@@ -1359,6 +1362,7 @@
 
     function renderTerminal() {
       const out = document.getElementById('terminalOutput');
+      if (!out) return;
       if (!state.terminalHistory.length) {
         out.innerHTML = `<p class="text-ivory/60">// Terminal cleared. Click any command below to inspect contact info.</p>`;
         return;
@@ -1408,18 +1412,18 @@
           <div class="space-y-2">
             <span class="font-mono text-[10px] uppercase text-muted block">PROFILES</span>
             <div class="grid grid-cols-1 gap-2">
-              <a href="${esc(contact.github)}" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 border border-rule bg-paper flex items-center justify-between font-mono text-xs text-ink hover:border-golddark transition-colors">
+              <a href="${esc(safeUrl(contact.github))}" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 border border-rule bg-paper flex items-center justify-between font-mono text-xs text-ink hover:border-golddark transition-colors">
                 <span>GitHub (@SV-Ferdinand)</span>
                 <span class="text-golddark">↗</span>
               </a>
-              <a href="${esc(contact.instagram)}" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 border border-rule bg-paper flex items-center justify-between font-mono text-xs text-ink hover:border-golddark transition-colors">
+              <a href="${esc(safeUrl(contact.instagram))}" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 border border-rule bg-paper flex items-center justify-between font-mono text-xs text-ink hover:border-golddark transition-colors">
                 <span>Instagram (@sv.ferdinand)</span>
                 <span class="text-golddark">↗</span>
               </a>
               ${
                 contact.linkedin
-                  ? `<a href="${esc(contact.linkedin)}" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 border border-rule bg-paper flex items-center justify-between font-mono text-xs text-ink hover:border-golddark transition-colors"><span>LinkedIn</span><span class="text-golddark">↗</span></a>`
-                  : `<div class="px-4 py-2.5 border border-dashed border-rulestrong bg-ivory/70 flex items-center justify-between font-mono text-xs text-muted"><span>LinkedIn</span><span>URL Placeholder</span></div>`
+                  ? `<a href="${esc(safeUrl(contact.linkedin))}" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 border border-rule bg-paper flex items-center justify-between font-mono text-xs text-ink hover:border-golddark transition-colors"><span>LinkedIn</span><span class="text-golddark">↗</span></a>`
+                  : ''
               }
             </div>
           </div>

@@ -43,6 +43,7 @@
   </a>
 
   <!-- Global Full-Page Interactive Neural Field Background -->
+  <noscript><p style="padding:1rem">This portfolio needs JavaScript to show its projects and research. Code: <a href="https://github.com/SV-Ferdinand">github.com/SV-Ferdinand</a></p></noscript>
   <canvas id="globalNeuralCanvas" aria-hidden="true" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
 
   <!-- =========================================================================
@@ -370,7 +371,7 @@
           <!-- Left: Orbital Canvas / Neural Branch SVG -->
           <div class="lg:col-span-7 sheet p-4 sm:p-5 flex flex-col justify-between gap-4">
             <div id="orbitViewWrap" class="relative w-full h-[320px] sm:h-[360px] bg-ivory/75 border border-rule overflow-hidden">
-              <canvas id="orbitCanvas" class="w-full h-full block cursor-pointer" aria-label="Interactive orbital exploration map"></canvas>
+              <canvas id="orbitCanvas" class="w-full h-full block cursor-pointer" role="img" aria-label="Orbital map of exploration topics. Use the topic buttons to inspect each one."></canvas>
               <span class="absolute bottom-2.5 left-3 font-mono text-[9.5px] text-muted pointer-events-none">CLICK ANY ORBITAL NODE TO INSPECT</span>
             </div>
 
@@ -490,6 +491,10 @@
         <span class="font-mono text-xs text-golddark font-bold">&gt;_</span>
         <input
           id="paletteInput"
+          role="combobox"
+          aria-expanded="true"
+          aria-controls="paletteList"
+          aria-label="Search sections and actions"
           type="text"
           autocomplete="off"
           placeholder="Jump to section, project, or copy email..."
@@ -497,7 +502,7 @@
         />
         <kbd class="px-1.5 py-0.5 border border-rule bg-paper font-mono text-[10px] text-muted">ESC</kbd>
       </div>
-      <div id="paletteList" class="max-h-72 overflow-y-auto divide-y divide-rule"></div>
+      <div id="paletteList" role="listbox" class="max-h-72 overflow-y-auto divide-y divide-rule"></div>
     </div>
   </div>
 

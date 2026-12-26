@@ -40,7 +40,7 @@
           {
             id: 'early-exploration',
             step: 'PHASE 01',
-            period: 'Phase / Date Editable',
+            period: 'July – present',
             title: 'Early Exploration',
             summary: 'Started exploring how software, logic, and emerging AI tools actually work beneath the surface.',
             details:
@@ -50,7 +50,7 @@
           {
             id: 'programming-foundations',
             step: 'PHASE 02',
-            period: 'Phase / Date Editable',
+            period: 'July – present',
             title: 'Building Programming Foundations',
             summary: 'Focused on Python, JavaScript, Git workflows, and structured problem solving.',
             details:
@@ -60,7 +60,7 @@
           {
             id: 'developing-ai-projects',
             step: 'PHASE 03',
-            period: 'Phase / Date Editable',
+            period: 'July – present',
             title: 'Developing AI Projects',
             summary: 'Built applied prototypes spanning KNN decision support, MediaPipe pose pipelines, and LLM workflows.',
             details:
@@ -87,7 +87,7 @@
           name: 'Telegram Bot API',
           sub: 'Trigger & Replies',
           role: 'Entry & delivery interface for text messages, slash commands, and receipt/transfer images.',
-          connectsTo: ['Master_User Auth', 'Switch Router'],
+          connectsTo: ['master', 'router'],
           detail: 'Receives updates via Ngrok webhook, downloads photo media when sent, and returns formatted reports or receipt confirmations.',
         },
         master: {
@@ -95,7 +95,7 @@
           name: 'Master_User & Provisioning',
           sub: 'Multi-Tenant Gate',
           role: 'Resolves each Telegram Chat ID to an isolated personal Google Sheet workspace.',
-          connectsTo: ['Telegram Bot API', 'Drive / Sheets', 'Switch Router'],
+          connectsTo: ['tg', 'sheets', 'router'],
           detail: 'Registered Chat IDs continue to the command router; unregistered users trigger Google Drive template duplication, sheet sharing, and Master_User registration.',
         },
         router: {
@@ -103,7 +103,7 @@
           name: 'n8n Switch & JS Guardrails',
           sub: '8-Branch Router',
           role: 'Routes commands deterministically while applying anti-spam checks and JSON fan-out parsing.',
-          connectsTo: ['Master_User Auth', '9Router + Gemini', 'Drive / Sheets'],
+          connectsTo: ['master', 'llm', 'sheets'],
           detail: 'Separates direct spreadsheet lookups (/saldo, /goal, /undo) from LLM branches, splits multi-item JSON arrays, and checks rollback safety before deleting rows.',
         },
         llm: {
@@ -111,7 +111,7 @@
           name: '9Router + Gemini Multimodal',
           sub: 'Gateway & AI Extraction',
           role: 'Extracts structured transaction JSON from natural language and receipt/transfer images, plus weekly finance evaluation.',
-          connectsTo: ['Switch Router', 'Drive / Sheets'],
+          connectsTo: ['router', 'sheets'],
           detail: 'n8n sends text or Base64 images to a local 9Router gateway for provider routing and availability fallback before calling Gemini Multimodal.',
         },
         sheets: {
@@ -119,7 +119,7 @@
           name: 'Google Drive & Sheets (OAuth2)',
           sub: 'Per-User Workspace',
           role: 'Stores isolated Dashboard, Ledger, and Sinking Funds tabs per user.',
-          connectsTo: ['Master_User Auth', 'Switch Router', '9Router + Gemini'],
+          connectsTo: ['master', 'router', 'llm'],
           detail: 'Each tenant owns a transparent spreadsheet they can audit directly while n8n appends validated rows, reads balances/goals, or rolls back the latest entry.',
         },
       },
@@ -313,7 +313,7 @@
             minD: 9,
             ruleLabel: 'TR ≥ 8 · D ≥ 9 · Cost ≤ Rp638k',
             check: (pt) => pt.tr >= 8 && pt.d >= 9,
-            note: 'Prioritizes heavy traffic & high durability (TR ≥ 8, D ≥ 9), surfacing Epoxy Flooring, Granite, Polished Concrete, and Rubber Flooring.',
+            note: 'Prioritizes heavy traffic & high durability (TR ≥ 8, D ≥ 9), surfacing Porcelain Tile, Epoxy Flooring, Granite, Polished Concrete, and Rubber Flooring.',
           },
           {
             id: 'living',
@@ -416,14 +416,8 @@
             {
               label: 'ASSET 01 · WORKFLOW',
               title: 'Fynn AI n8n Multi-Branch Orchestration Canvas',
-              caption: 'Place your exported n8n workflow image at ./assets/fynn-n8n-workflow.png.',
+              caption: 'n8n workflow behind Fynn AI.',
               src: './assets/fynn-n8n-workflow.png',
-            },
-            {
-              label: 'ASSET 02 · TELEGRAM UI',
-              title: 'Fynn Telegram Commands (/start, /saldo, /goal)',
-              caption: 'Place your anonymized Telegram capture at ./assets/fynn-telegram-demo.png.',
-              src: './assets/fynn-telegram-demo.png',
             },
           ],
           githubUrl: '',
@@ -473,13 +467,13 @@
               label: 'ASSET 01 · POSE OVERLAY',
               title: 'MediaPipe Skeleton Landmark Extraction',
               caption: 'Placeholder — add screenshot at ./assets/exercise-pose-overlay.png when ready.',
-              src: './assets/exercise-pose-overlay.png',
+              src: '',
             },
             {
               label: 'ASSET 02 · PIPELINE OUTPUT',
               title: 'Prototype Feature & Classification Output',
               caption: 'Placeholder — add evaluation capture at ./assets/exercise-eval.png when ready.',
-              src: './assets/exercise-eval.png',
+              src: '',
             },
           ],
           githubUrl: '',
@@ -528,10 +522,10 @@
               label: 'ASSET 01 · CLI CAPTURE',
               title: 'LifeOS Terminal Session',
               caption: 'Placeholder — add terminal screenshot at ./assets/lifeos-cli.png when ready.',
-              src: './assets/lifeos-cli.png',
+              src: '',
             },
           ],
-          githubUrl: '',
+          githubUrl: 'https://github.com/SV-Ferdinand/Poros',
           interactiveType: 'lifeos',
         },
         {
@@ -581,7 +575,7 @@
               label: 'ASSET 01 · LIVE STREAMLIT APP',
               title: 'Flooring Recommender KNN (Streamlit Deployment)',
               caption: 'Try the live 26-material app directly via the "Live Streamlit App" tab, or place a static capture at ./assets/material-dss.png.',
-              src: './assets/material-dss.png',
+              src: '',
             },
           ],
           githubUrl: 'https://github.com/SV-Ferdinand/flooring-recommender-knn',
@@ -852,7 +846,7 @@
         teamRole: 'Research Team Leader',
         doiDisplay: '10.59188/eduvest.v6i6.53229',
         doiUrl: 'https://doi.org/10.59188/eduvest.v6i6.53229',
-        abstractPlaceholder:
+        abstract:
           'A relatively new phenomenon known as Hubungan Tanpa Status (HTS), or situationship, refers to a relationship between two individuals who behave like a romantic couple but without clarity of status or commitment. This research was conducted to examine the influence of Hubungan Tanpa Status (HTS) on the psychological and academic aspects of 12th grade students at Atisa Dipamkara High School for the 2025/2026 Academic Year, with a focus on their subjective experiences regarding the level of ambiguity and emotional uncertainty within HTS relationships. This study employs a qualitative approach with a phenomenological method design. The subjects of this study consisted of 15 Grade XII students of Atisa Dipamkara High School for the 2025/2026 Academic Year, selected using purposive sampling, conducted from October 13 to November 10, 2025. The results showed that the relationship between HTS status and academic achievement had a moderate positive correlation, whereby the presence of HTS increased motivation such that academic achievement tended to improve. The study also explored participants\' interpretations of the experiences and lessons obtained from HTS relationships. Some participants defined HTS as "a relationship without status — like a friend, but too close." This research may serve as a reference for parents, teachers, and students alike in understanding the psychological conditions that arise during adolescent development.',
         contributions: [
           'Research team leadership and milestone coordination across the study.',
