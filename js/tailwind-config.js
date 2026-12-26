@@ -21,7 +21,7 @@
               mono: ['"Space Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
             },
             maxWidth: {
-              sheet: '1160px',
+              sheet: '1080px',
             },
           },
         },
@@ -34,3 +34,4 @@
         });
       }
     })();
+  
