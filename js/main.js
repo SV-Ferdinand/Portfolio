@@ -14,11 +14,10 @@
               }
             });
           },
-          { threshold: 0.08 }
+          { threshold: 0 }
         );
         reveals.forEach((el) => revObs.observe(el));
-      } else {
-        reveals.forEach((el) => el.classList.add('is-visible'));
+        document.documentElement.classList.add('js-reveal');
       }
 
       // Active navigation highlight + orbit visibility pause
@@ -47,6 +46,8 @@
           { threshold: 0.05 }
         );
         if (exploreSec) orbitObs.observe(exploreSec);
+      } else {
+        orbitVisible = true;
       }
     }
 
@@ -104,22 +105,22 @@
 
       // Subtle neural pulse on background click
       document.addEventListener('click', (e) => {
-        if (meshEnabled && !e.target.closest('button, a, input, aside')) {
+        if (meshEnabled && !e.target.closest('button, a, input, aside, [role="button"]')) {
           meshPulses.push({ x: e.clientX, y: e.clientY, r: 8, a: 0.32 });
         }
       });
 
       // Orbit canvas pointer & click
-      orbitCanvas.addEventListener('mousemove', (e) => {
+      orbitCanvas?.addEventListener('mousemove', (e) => {
         if (isCoarsePointer) return;
         const hit = hitTestOrbit(e.clientX, e.clientY);
         orbitHoverId = hit;
         orbitCanvas.style.cursor = hit ? 'pointer' : 'default';
       });
-      orbitCanvas.addEventListener('mouseleave', () => {
+      orbitCanvas?.addEventListener('mouseleave', () => {
         orbitHoverId = null;
       });
-      orbitCanvas.addEventListener('click', (e) => {
+      orbitCanvas?.addEventListener('click', (e) => {
         const hit = hitTestOrbit(e.clientX, e.clientY);
         if (hit) {
           state.activeExploreId = hit;
@@ -151,6 +152,16 @@
           mobileBtn.setAttribute('aria-expanded', 'false');
           mobileBtn.textContent = 'Menu';
         });
+      });
+
+      const closeMenu = () => {
+        mobileDrawer.classList.add('hidden');
+        mobileBtn.setAttribute('aria-expanded', 'false');
+        mobileBtn.textContent = 'Menu';
+      };
+      // Close the menu once the viewport is wide enough to hide its button
+      window.addEventListener('resize', () => {
+        if (!mobileBtn.offsetParent) closeMenu();
       });
 
       // Project Prev / Next
@@ -195,7 +206,7 @@
 
         const selectProj = e.target.closest('[data-select-project]');
         if (selectProj) {
-          state.projectIndex = parseInt(selectProj.getAttribute('data-select-project'), 10);
+          state.projectIndex = parseInt(selectProj.getAttribute('data-select-project'), 10) || 0;
           renderProjectDeck();
           return;
         }
@@ -249,7 +260,7 @@
           const fromKey = e.detail === 0;
           renderProjectInteractiveStage(
             SITE_CONTENT.projects[state.projectIndex],
-            fromKey ? `g[data-fynn-node="${nid}"]` : null
+            fromKey ? `g[data-fynn-node="${CSS.escape(nid)}"]` : null
           );
           return;
         }
@@ -393,7 +404,7 @@
         if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
           e.preventDefault();
           if (paletteOpen) closePalette();
-          else openPalette();
+          else if (!drawerOpen) openPalette();
           return;
         }
 
@@ -444,7 +455,8 @@
         }
 
         // Left / Right arrows cycle projects when Projects section is in view
-        if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && !e.target.closest('input, textarea')) {
+        if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && !e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey &&
+            (e.target === document.body || e.target.closest('[data-select-project]'))) {
           const projRect = document.getElementById('projects').getBoundingClientRect();
           if (projRect.top < window.innerHeight * 0.7 && projRect.bottom > window.innerHeight * 0.25) {
             const len = SITE_CONTENT.projects.length;
@@ -459,21 +471,12 @@
     window.addEventListener('DOMContentLoaded', () => {
       document.getElementById('footerYear').textContent = new Date().getFullYear();
 
-      renderHero();
-      renderAboutTimeline();
-      renderProjectDeck();
-      renderDependencyMap();
-      renderResearch();
-      renderCampusAndEducation();
-      renderExploreReadout();
-      renderContactDirect();
-      runTerminalCommand('whoami');
-
-      setupObservers();
-      bindEvents();
-
-      resizeMeshCanvas();
-      syncMeshLoop();
-      resizeOrbitCanvas();
-      syncOrbitLoop();
+      // One failing section must not stop the rest of the page
+      const safely = (fn) => {
+        try { fn(); } catch (err) { console.error(err); }
+      };
+      [renderHero, renderAboutTimeline, renderProjectDeck, renderDependencyMap, renderResearch,
+        renderCampusAndEducation, renderExploreReadout, renderContactDirect,
+        () => runTerminalCommand('whoami'), setupObservers, bindEvents,
+        resizeMeshCanvas, syncMeshLoop, resizeOrbitCanvas, syncOrbitLoop].forEach(safely);
     });

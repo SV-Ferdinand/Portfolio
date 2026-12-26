@@ -88,15 +88,20 @@
     }
 
     /* Scroll reveal */
-    .reveal {
+    .js-reveal .reveal {
       opacity: 0;
       transform: translateY(14px);
       transition: opacity 520ms cubic-bezier(0.22, 1, 0.36, 1), transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .reveal.is-visible {
+    .js-reveal .reveal.is-visible {
       opacity: 1;
       transform: translateY(0);
+    }
+
+    /* Keep jump targets clear of the sticky header */
+    main section[id] {
+      scroll-margin-top: 4rem;
     }
 
     /* Navigation active state */
@@ -127,6 +132,10 @@
 
     /* Reduced motion override */
     @media (prefers-reduced-motion: reduce) {
+      #caseStudyDrawer,
+      #caseStudyPanel {
+        transition: none;
+      }
       .reveal {
         opacity: 1;
         transform: none;

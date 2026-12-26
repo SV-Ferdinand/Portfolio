@@ -7,7 +7,7 @@
 
       clearTimeout(state.drawerTimer);
       state.openDrawerId = projectId;
-      state.lastFocus = document.activeElement;
+      if (document.getElementById('caseStudyDrawer').classList.contains('hidden')) state.lastFocus = document.activeElement;
 
       document.getElementById('drawerContent').innerHTML = `
         <header class="space-y-3 border-b border-rule pb-6">
@@ -90,7 +90,9 @@
       const panel = document.getElementById('caseStudyPanel');
       drawer.classList.remove('hidden');
       document.body.style.overflow = 'hidden';
+      setBackgroundInert(true);
       requestAnimationFrame(() => {
+        if (state.openDrawerId !== projectId) return;
         drawer.classList.remove('opacity-0');
         panel.classList.remove('translate-x-full');
         const closeBtn = drawer.querySelector('[data-close-drawer]');
@@ -106,10 +108,17 @@
       panel.classList.add('translate-x-full');
       document.body.style.overflow = '';
       state.openDrawerId = null;
+      setBackgroundInert(false);
+      clearTimeout(state.drawerTimer);
       state.drawerTimer = setTimeout(() => {
         drawer.classList.add('hidden');
         if (state.lastFocus && typeof state.lastFocus.focus === 'function') state.lastFocus.focus();
-      }, 260);
+      }, prefersReduced ? 0 : 260);
+    }
+
+    function setBackgroundInert(on) {
+      document.querySelectorAll('body > header, body > main, body > footer, body > div > header, body > div > main, body > div > footer')
+        .forEach((el) => { el.inert = on; });
     }
 
     /* Command Palette */
@@ -140,6 +149,7 @@
       if (state.cmdIndex >= items.length) state.cmdIndex = 0;
       const list = document.getElementById('paletteList');
       if (!items.length) {
+        document.getElementById('paletteInput').removeAttribute('aria-activedescendant');
         list.innerHTML = `<p class="px-4 py-6 font-mono text-xs text-muted text-center">No matching entries.</p>`;
         return;
       }
@@ -149,6 +159,10 @@
           <button
             type="button"
             data-palette-idx="${idx}"
+            id="palette-opt-${idx}"
+            role="option"
+            tabindex="-1"
+            aria-selected="${idx === state.cmdIndex}"
             class="w-full px-4 py-3 text-left flex items-center justify-between gap-3 text-xs transition-colors ${
               idx === state.cmdIndex ? 'bg-goldtint text-ink font-semibold' : 'bg-paper text-slatewarm hover:bg-ivory'
             }"
@@ -159,11 +173,14 @@
         `
         )
         .join('');
+      document.getElementById('paletteInput').setAttribute('aria-activedescendant', `palette-opt-${state.cmdIndex}`);
+      document.getElementById(`palette-opt-${state.cmdIndex}`)?.scrollIntoView({ block: 'nearest' });
     }
 
     function openPalette() {
       const el = document.getElementById('commandPalette');
-      state.lastFocus = document.activeElement;
+      if (!el.classList.contains('hidden')) return;
+      state.paletteFocus = document.activeElement;
       state.cmdIndex = 0;
       el.classList.remove('hidden');
       el.classList.add('flex');
@@ -178,7 +195,7 @@
       if (el.classList.contains('hidden')) return;
       el.classList.add('hidden');
       el.classList.remove('flex');
-      if (state.lastFocus && typeof state.lastFocus.focus === 'function') state.lastFocus.focus();
+      if (typeof state.paletteFocus?.focus === 'function') state.paletteFocus.focus();
     }
 
     function trapFocus(container, e) {
@@ -187,7 +204,10 @@
       if (!focusables.length) return;
       const first = focusables[0];
       const last = focusables[focusables.length - 1];
-      if (e.shiftKey && document.activeElement === first) {
+      if (!container.contains(document.activeElement)) {
+        e.preventDefault();
+        first.focus();
+      } else if (e.shiftKey && document.activeElement === first) {
         e.preventDefault();
         last.focus();
       } else if (!e.shiftKey && document.activeElement === last) {
