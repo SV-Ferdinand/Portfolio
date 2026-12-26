@@ -1,4 +1,4 @@
-# Suta Viriya Ferdinand — Portfolio
+# Suta Viriya Ferdinand Oey — Portfolio
 
 My personal portfolio website, built to showcase my projects, technical interests, and learning journey as an Artificial Intelligence undergraduate at Universitas Multimedia Nusantara.
 
