@@ -1,0 +1,50 @@
+    :root {
+      --ivory: #F9F7F2;
+      --linen: #F1EDE4;
+      --paper: #FFFFFF;
+      --ink: #151412;
+      --gold: #B88E35;
+      --golddark: #876217;
+      --goldtint: #F5EDD8;
+      --slatewarm: #4D4942;
+      --muted: #6E685E;
+      --rule: #DCD5C7;
+      --rulestrong: #BFB6A4;
+    }
+    .drafting-bg {
+      background-image:
+        linear-gradient(to right, rgba(21, 20, 18, 0.032) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(21, 20, 18, 0.032) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+    .sheet {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--rule);
+      border-radius: 1rem;
+    }
+    .sheet-editorial {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--rule);
+      border-radius: 0.75rem;
+    }
+    .text-justify-clean {
+      text-align: justify;
+      hyphens: auto;
+    }
+    .work-index-item {
+      position: relative;
+      transition: background-color 180ms ease;
+    }
+    .work-index-item::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 2.5px;
+      background-color: transparent;
+      transition: background-color 180ms ease;
+    }
+    .work-index-item[aria-selected="true"]::before {
+      background-color: var(--gold);
+    }

@@ -32,22 +32,153 @@
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="js/tailwind-config.js"></script>
+  <script>
+    (function configureTailwind() {
+      const cfg = {
+        theme: {
+          extend: {
+            colors: {
+              ivory: '#F9F7F2',
+              linen: '#F1EDE4',
+              paper: '#FFFFFF',
+              ink: '#151412',
+              gold: '#B88E35',
+              golddark: '#876217',
+              goldtint: '#F5EDD8',
+              slatewarm: '#4D4942',
+              muted: '#6E685E',
+              rule: '#DCD5C7',
+              rulestrong: '#BFB6A4',
+            },
+            fontFamily: {
+              sans: ['"Space Grotesk"', 'system-ui', '-apple-system', 'sans-serif'],
+              serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+              mono: ['"Space Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+            },
+            maxWidth: {
+              sheet: '1080px',
+            },
+          },
+        },
+      };
+      if (typeof window.tailwind !== 'undefined') {
+        window.tailwind.config = cfg;
+      } else {
+        window.addEventListener('DOMContentLoaded', function () {
+          if (typeof window.tailwind !== 'undefined') window.tailwind.config = cfg;
+        });
+      }
+    })();
+  </script>
 
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+  <link rel="stylesheet" href="./css/sections.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <link rel="stylesheet" href="./css/responsive.css" />
+  <script>window.handleProfileImgError = function () {}; // replaced by js/features/profile.js</script>
 </head>
 <body class="bg-ivory text-ink drafting-bg selection:bg-goldtint selection:text-ink">
   <a href="#mainStage" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:bg-ink focus:text-ivory focus:font-mono focus:text-xs">
     Skip to content
   </a>
 
-  <!-- Full-Page Restored Atmospheric Neural Mesh Background -->
+  <!-- =========================================================================
+       SVFO NEURAL EXPERIENCE — INTRODUCTORY OVERLAY
+       ========================================================================= -->
+  <div id="svfoIntro" role="dialog" aria-modal="true" aria-label="SVFO Neural Experience Introduction" class="intro-grid-bg flex flex-col justify-between p-5 sm:p-8 select-none">
+    <!-- Neural Network Ambient & Signal Canvas -->
+    <canvas id="introNeuralCanvas" aria-hidden="true" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+
+    <!-- Subtle Radial Vignette -->
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0" style="background: radial-gradient(circle at 50% 48%, rgba(184,142,53,0.06) 0%, rgba(17,16,14,0.18) 46%, rgba(12,11,10,0.82) 100%);"></div>
+
+    <!-- Top Technical Telemetry Bar -->
+    <div class="relative z-10 max-w-sheet w-full mx-auto flex items-center justify-between gap-4 font-mono text-[10px] uppercase tracking-[0.14em] text-[#F9F7F2]/55">
+      <div class="flex items-center gap-2">
+        <span id="introStatusDot" class="w-1.5 h-1.5 rounded-full bg-gold transition-opacity"></span>
+        <span class="text-[#F9F7F2]/80 font-bold">SVFO // SYS.INIT</span>
+      </div>
+    </div>
+
+    <!-- Center SVFO Identity & Integrated Neural Loading Topology -->
+    <div class="relative z-10 max-w-sheet w-full mx-auto flex flex-col items-center text-center px-2 my-auto space-y-6 sm:space-y-7">
+      <div class="space-y-2.5 sm:space-y-3">
+        <p id="introEyebrow" class="intro-meta-reveal font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.26em] text-gold">
+          Artificial Intelligence · Systems Engineering
+        </p>
+
+        <div id="introWordmark" class="font-sans font-bold text-[58px] sm:text-[84px] md:text-[104px] tracking-[0.2em] leading-none text-[#F9F7F2] pl-[0.2em]" aria-label="SVFO">
+          <span class="intro-letter" data-intro-char="0">S</span><span class="intro-letter" data-intro-char="1">V</span><span class="intro-letter" data-intro-char="2">F</span><span class="intro-letter" data-intro-char="3">O</span>
+        </div>
+
+        <p id="introSubline" class="intro-meta-reveal font-serif italic text-lg sm:text-2xl text-[#F9F7F2]/75 tracking-[0.02em]">
+          Suta Viriya Ferdinand Oey
+        </p>
+      </div>
+
+      <!-- Custom Neural-Network Loading Indicator (7-Node Computational Topology) -->
+      <div id="introLoaderWrap" class="intro-meta-reveal w-full max-w-[340px] sm:max-w-[400px] space-y-2.5 pt-1">
+        <svg viewBox="0 0 360 54" class="w-full h-auto overflow-visible" aria-hidden="true">
+          <!-- Synaptic Edges -->
+          <line class="intro-loader-edge" data-edge="0" x1="22" y1="27" x2="92" y2="12" />
+          <line class="intro-loader-edge" data-edge="0" x1="22" y1="27" x2="92" y2="42" />
+
+          <line class="intro-loader-edge" data-edge="1" x1="92" y1="12" x2="180" y2="27" />
+          <line class="intro-loader-edge" data-edge="1" x1="92" y1="42" x2="180" y2="27" />
+          <line class="intro-loader-edge" data-edge="1" x1="92" y1="12" x2="92" y2="42" stroke-dasharray="2 3" />
+
+          <line class="intro-loader-edge" data-edge="2" x1="180" y1="27" x2="268" y2="12" />
+          <line class="intro-loader-edge" data-edge="2" x1="180" y1="27" x2="268" y2="42" />
+
+          <line class="intro-loader-edge" data-edge="3" x1="268" y1="12" x2="338" y2="27" />
+          <line class="intro-loader-edge" data-edge="3" x1="268" y1="42" x2="338" y2="27" />
+          <line class="intro-loader-edge" data-edge="3" x1="268" y1="12" x2="268" y2="42" stroke-dasharray="2 3" />
+
+          <!-- Moving Signal Pulses (updated via JS along active edges) -->
+          <circle id="introSigTop" cx="22" cy="27" r="2.6" fill="#F5EDD8" opacity="0" />
+          <circle id="introSigBot" cx="22" cy="27" r="2.6" fill="#D4A843" opacity="0" />
+
+          <!-- Node Halos -->
+          <circle class="intro-loader-halo" data-node-halo="0" cx="22" cy="27" r="10" />
+          <circle class="intro-loader-halo" data-node-halo="1" cx="92" cy="12" r="9" />
+          <circle class="intro-loader-halo" data-node-halo="1" cx="92" cy="42" r="9" />
+          <circle class="intro-loader-halo" data-node-halo="2" cx="180" cy="27" r="12" />
+          <circle class="intro-loader-halo" data-node-halo="3" cx="268" cy="12" r="9" />
+          <circle class="intro-loader-halo" data-node-halo="3" cx="268" cy="42" r="9" />
+          <circle class="intro-loader-halo" data-node-halo="4" cx="338" cy="27" r="11" />
+
+          <!-- 7 Neural Nodes -->
+          <circle class="intro-loader-node" data-node="0" cx="22" cy="27" r="4" />
+          <circle class="intro-loader-node" data-node="1" cx="92" cy="12" r="3.6" />
+          <circle class="intro-loader-node" data-node="1" cx="92" cy="42" r="3.6" />
+          <circle class="intro-loader-node" data-node="2" cx="180" cy="27" r="5" />
+          <circle class="intro-loader-node" data-node="3" cx="268" cy="12" r="3.6" />
+          <circle class="intro-loader-node" data-node="3" cx="268" cy="42" r="3.6" />
+          <circle class="intro-loader-node" data-node="4" cx="338" cy="27" r="4.4" />
+        </svg>
+
+        <div class="flex items-center justify-between gap-2 font-mono text-[9.5px] sm:text-[10px] uppercase tracking-[0.12em]">
+          <span id="introPhaseLabel" class="text-[#F9F7F2]/65 truncate">01 · Initializing Neural Substrate</span>
+          <span id="introPctLabel" class="text-gold font-bold shrink-0">00%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Spatial Coordinates Bar -->
+    <div class="relative z-10 max-w-sheet w-full mx-auto flex items-center justify-between gap-4 font-mono text-[9.5px] uppercase tracking-[0.12em] text-[#F9F7F2]/40">
+      <span>UMN · TANGERANG · ID</span>
+      <span id="introNodeTelemetry">NODES 00 / 32</span>
+    </div>
+  </div>
+
+  <!-- Full-Page Transparent, Scroll-Synced Atmospheric Neural Mesh Background -->
   <canvas id="globalNeuralCanvas" aria-hidden="true" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
 
   <!-- =========================================================================
        MINIMAL STICKY NAVIGATION
        ========================================================================= -->
-  <header class="sticky top-0 z-40 bg-ivory/88 backdrop-blur-md border-b border-rule/80">
+  <header class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b border-rule/80">
     <div class="max-w-sheet mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
       <a href="#top" data-go-home="true" class="flex items-center gap-2.5 group shrink-0">
         <span class="w-2 h-2 bg-gold inline-block transition-transform group-hover:rotate-45"></span>
@@ -64,14 +195,6 @@
       </nav>
 
       <div class="flex items-center gap-2">
-        <button
-          id="toggleMeshBtn"
-          type="button"
-          aria-pressed="true"
-          class="px-3 py-1.5 rounded-md border border-rule bg-paper/90 font-mono text-[10px] uppercase tracking-wider text-slatewarm hover:border-golddark hover:text-ink transition-colors"
-        >
-          Field: On
-        </button>
         <button
           id="openPaletteBtn"
           type="button"
@@ -93,8 +216,8 @@
       </div>
     </div>
 
-    <!-- Mobile Nav -->
-    <nav id="mobileNavDrawer" class="hidden md:hidden border-t border-rule bg-ivory/95 px-5 py-4">
+    <!-- Mobile Nav (out-of-flow overlay so opening/closing never shifts sticky header height or scroll positions) -->
+    <nav id="mobileNavDrawer" class="hidden md:hidden absolute left-0 right-0 top-full border-b border-rule bg-ivory/98 backdrop-blur-md shadow-lg px-5 py-4 z-50">
       <div class="grid grid-cols-2 gap-2 font-mono text-xs uppercase tracking-wider">
         <a href="#top" data-home-anchor="#top" class="mobile-nav-link px-3 py-2.5 rounded-md border border-rule bg-paper text-ink">Profile</a>
         <a href="#work" data-home-anchor="#work" class="mobile-nav-link px-3 py-2.5 rounded-md border border-rule bg-paper text-ink">Projects</a>
@@ -114,140 +237,177 @@
          VIEW A: MINIMAL EDITORIAL ENGINEERING LANDING PAGE
          ======================================================================= -->
     <div id="homeView">
-      <!-- 01 · PROFILE — BALANCED SIDE-BY-SIDE MOBILE HERO (PHOTO + IDENTITY), DESKTOP PRESERVED -->
-      <section id="top" class="viewport-section min-h-[calc(100svh-4rem)] flex flex-col justify-start md:justify-center pt-5 pb-8 sm:pt-7 sm:pb-10 md:py-12 lg:py-10">
+      <!-- 01 · PROFILE — FULL-VIEWPORT ARCHITECTURAL HERO -->
+      <section id="top" class="viewport-section !justify-between pt-3.5 pb-4 sm:py-6 lg:py-7">
+        <!-- Top Hero Architectural Rail -->
         <div class="w-full max-w-sheet mx-auto px-5 sm:px-8">
-          <div class="grid grid-cols-[minmax(122px,42%)_minmax(0,1fr)] md:grid-cols-12 gap-x-4 sm:gap-x-6 md:gap-x-12 gap-y-5 items-center">
-            <!-- Left Column: Rectangular Editorial Portrait (Side-by-Side with Identity on Mobile & Desktop) -->
-            <div class="col-span-1 md:col-span-4 md:row-span-2">
-              <figure class="w-full md:max-w-[268px]">
-                <div class="relative aspect-[4/5] w-full overflow-hidden border border-rule bg-linen/50 p-1 sm:p-1.5">
-                  <div class="relative w-full h-full overflow-hidden bg-ivory">
-                    <img
-                      id="profilePhotoImg"
-                      src="./assets/profile.jpg"
-                      alt="Suta Viriya Ferdinand Oey"
-                      data-fallback-step="0"
-                      class="w-full h-full object-cover object-[50%_75%]"
-                      onerror="handleProfileImgError(this)"
-                    />
-                    <div
-                      id="profilePhotoPlaceholder"
-                      style="display:none;"
-                      class="absolute inset-0 flex flex-col items-center justify-center p-2.5 sm:p-4 text-center bg-linen/70 gap-1.5"
-                    >
-                      <span class="font-serif italic text-2xl sm:text-3xl text-ink leading-none">SV</span>
-                      <span class="hidden sm:block font-mono text-[9px] uppercase tracking-[0.14em] text-muted">./assets/profile.jpg</span>
-                      <label
-                        for="profileLocalPreviewInput"
-                        class="mt-1 cursor-pointer px-2 py-1 border border-rulestrong bg-paper font-mono text-[8.5px] sm:text-[9.5px] uppercase tracking-wider text-ink hover:border-golddark hover:text-golddark transition-colors"
+          <div class="flex items-center justify-between gap-3 pb-2.5 sm:pb-3 border-b border-rule/80 font-mono text-[9.5px] sm:text-[10.5px] uppercase tracking-[0.12em] sm:tracking-[0.14em]">
+            <span class="inline-flex items-center gap-2 text-ink font-bold">
+              <span class="w-1.5 h-1.5 rounded-full bg-gold shrink-0"></span>
+              <span>01 / Profile</span>
+            </span>
+            <span class="md:hidden text-muted truncate">SVFO · AI &amp; Systems</span>
+            <span class="hidden md:inline text-golddark truncate">
+              Undergraduate AI · Universitas Multimedia Nusantara, Indonesia
+            </span>
+          </div>
+        </div>
+
+        <!-- Center Cohesive Editorial Composition (Compact top-anchored flow on mobile, vertically centered on desktop) -->
+        <div class="w-full max-w-sheet mx-auto px-5 sm:px-8 mb-auto md:mb-0 lg:my-auto pt-5 pb-4 sm:py-6 lg:py-4">
+          <div class="space-y-4 sm:space-y-5 md:space-y-0 md:grid md:grid-cols-12 md:gap-y-6 md:gap-x-10 lg:gap-x-12 md:items-center">
+            <!-- Mobile Cohesive Lockup (Photo + Name + Tagline + Academic Info) / Desktop Left Column (Portrait Frame Preserved) -->
+            <div class="md:col-span-4 lg:col-span-4">
+              <div class="grid grid-cols-[minmax(120px,38%)_minmax(0,1fr)] md:block gap-3.5 sm:gap-5 items-center">
+                <!-- Rectangular Editorial Portrait Frame (Preserved) -->
+                <figure class="w-full md:max-w-[268px]">
+                  <div class="relative aspect-[4/5] w-full overflow-hidden border border-rule bg-linen/50 p-1 sm:p-1.5">
+                    <div class="relative w-full h-full overflow-hidden bg-ivory">
+                      <img
+                        id="profilePhotoImg"
+                        src="./assets/profile.jpeg"
+                        alt="Suta Viriya Ferdinand Oey"
+                        data-fallback-step="0"
+                        class="w-full h-full object-cover object-[50%_75%]"
+                        onerror="handleProfileImgError(this)"
+                      />
+                      <div
+                        id="profilePhotoPlaceholder"
+                        style="display:none;"
+                        class="absolute inset-0 flex flex-col items-center justify-center p-2.5 sm:p-4 text-center bg-linen/70 gap-1.5"
                       >
-                        Preview Foto
-                      </label>
-                      <input id="profileLocalPreviewInput" type="file" accept="image/*" class="sr-only" />
+                        <span class="font-serif italic text-2xl sm:text-3xl text-ink leading-none">SV</span>
+                        <span class="hidden sm:block font-mono text-[9px] uppercase tracking-[0.14em] text-muted">./assets/profile.jpeg</span>
+                        <label
+                          for="profileLocalPreviewInput"
+                          class="mt-1 cursor-pointer px-2 py-1 border border-rulestrong bg-paper font-mono text-[8.5px] sm:text-[9.5px] uppercase tracking-wider text-ink hover:border-golddark hover:text-golddark transition-colors"
+                        >
+                          Preview Foto
+                        </label>
+                        <input id="profileLocalPreviewInput" type="file" accept="image/*" class="sr-only" />
+                      </div>
                     </div>
                   </div>
+                  <figcaption class="hidden md:flex items-center justify-between pt-2.5 font-mono text-[10px] uppercase tracking-[0.1em] text-muted">
+                    <span class="text-ink font-bold">UMN · Indonesia</span>
+                    <span>AI Undergraduate</span>
+                  </figcaption>
+                </figure>
+
+                <!-- Mobile-Only Primary Identity + Academic Info Block (Directly below tagline, integrated naturally beside portrait) -->
+                <div class="md:hidden min-w-0 space-y-2">
+                  <h1 data-typewriter class="font-sans font-bold text-[22px] min-[390px]:text-[24px] sm:text-[30px] tracking-[-0.032em] leading-[1.06] text-ink">
+                    Suta Viriya Ferdinand Oey
+                  </h1>
+                  <p class="font-sans font-semibold text-[14.5px] min-[390px]:text-[15.5px] sm:text-[18px] tracking-[-0.015em] text-ink leading-[1.22]">
+                    Exploring AI. <span class="font-serif italic font-normal text-golddark">Engineering Intelligent Systems.</span>
+                  </p>
+                  <div class="pt-1 space-y-0.5 font-mono leading-snug">
+                    <p class="text-[9.5px] min-[390px]:text-[10px] uppercase tracking-[0.11em] text-golddark font-bold">
+                      UNDERGRADUATE AI
+                    </p>
+                    <p class="text-[10px] min-[390px]:text-[10.5px] text-muted">
+                      Universitas Multimedia Nusantara, Indonesia
+                    </p>
+                  </div>
                 </div>
-                <figcaption class="hidden md:flex items-center justify-between pt-2.5 font-mono text-[10px] uppercase tracking-[0.1em] text-muted">
-                  <span class="text-ink font-bold">UMN · ID</span>
-                  <span>AI Undergraduate</span>
-                </figcaption>
-              </figure>
-            </div>
-
-            <!-- Right Top: 01 / Profile + Highlighted Name & Tagline + University (Aligned beside Portrait) -->
-            <div class="col-span-1 md:col-span-8 min-w-0 flex flex-col justify-center space-y-1.5 sm:space-y-2 md:space-y-3">
-              <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono text-[9.5px] sm:text-[10.5px] md:text-[11px] uppercase tracking-[0.12em] md:tracking-[0.14em]">
-                <span class="inline-flex items-center gap-1.5 text-ink font-bold">
-                  <span class="w-1.5 h-1.5 rounded-full bg-gold shrink-0"></span>
-                  <span>01 / Profile</span>
-                </span>
-                <span class="hidden md:inline text-rulestrong">·</span>
-                <span class="hidden md:inline text-golddark">Undergraduate AI · UMN</span>
-              </div>
-
-              <h1 class="font-sans font-bold text-[22px] min-[390px]:text-[24px] sm:text-[32px] md:text-5xl lg:text-[58px] tracking-[-0.032em] leading-[1.06] text-ink">
-                Suta Viriya Ferdinand Oey
-              </h1>
-
-              <p class="font-sans font-semibold text-[15px] min-[390px]:text-[16px] sm:text-[20px] md:text-2xl tracking-[-0.015em] text-ink leading-[1.18]">
-                Exploring AI. <span class="font-serif italic font-normal text-golddark text-[16.5px] min-[390px]:text-[17.5px] sm:text-[22px] md:text-2xl">Engineering Intelligent Systems.</span>
-              </p>
-
-              <!-- Compact University Line (Mobile Only — subordinate to Name & Tagline) -->
-              <div class="md:hidden pt-1.5 mt-0.5 border-t border-rule/80 space-y-0.5">
-                <p class="font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.09em] text-golddark font-bold leading-tight">
-                  Undergraduate AI
-                </p>
-                <p class="font-mono text-[9px] sm:text-[10px] text-muted leading-snug">
-                  Universitas Multimedia Nusantara · ID
-                </p>
               </div>
             </div>
 
-            <!-- Bottom Row (Mobile Full-Width) / Right Bottom (Desktop): Bio + CTAs + Social Links -->
-            <div class="col-span-2 md:col-span-8 space-y-4 md:space-y-5 pt-1 md:pt-0">
-              <p class="text-[13px] sm:text-[14px] md:text-[15.5px] text-muted md:text-slatewarm leading-[1.58] md:leading-relaxed max-w-[58ch]">
-                Artificial Intelligence undergraduate at Universitas Multimedia Nusantara interested in designing and building intelligent systems across AI, software engineering, and system architecture. I learn by building functional prototypes, connecting tools, and iterating on real technical problems.
-              </p>
+            <!-- Desktop Right Column (Primary Identity + Secondary Context) & Mobile Personal Description + Actions -->
+            <div class="md:col-span-8 lg:col-span-8 min-w-0 md:space-y-5 lg:space-y-6">
+              <!-- Desktop Primary Identity -->
+              <div class="hidden md:block space-y-3">
+                <div class="flex items-center gap-2.5 font-mono text-[10.5px] uppercase tracking-[0.14em] text-muted">
+                  <span class="px-2 py-0.5 border border-rule bg-paper/80 text-ink font-bold">SVFO</span>
+                  <span>Systems · Machine Learning · AI Agents</span>
+                </div>
 
-              <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-0.5 md:pt-1">
-                <a
-                  href="#work"
-                  data-home-anchor="#work"
-                  class="px-4 sm:px-5 py-2.5 min-h-[42px] inline-flex items-center rounded-md bg-ink text-ivory font-mono text-[11px] uppercase tracking-wider hover:bg-golddark transition-colors"
-                >
-                  Explore Projects →
-                </a>
-                <a
-                  href="#contact"
-                  data-home-anchor="#contact"
-                  class="px-4 py-2.5 min-h-[42px] inline-flex items-center rounded-md border border-rulestrong bg-paper/90 font-mono text-[11px] uppercase tracking-wider text-ink hover:border-golddark hover:text-golddark transition-colors"
-                >
-                  Contact
-                </a>
-                <div class="w-full sm:w-auto flex flex-wrap items-center gap-x-4 gap-y-2 pt-1 sm:pt-0 sm:pl-1 font-mono text-xs">
-                  <a href="https://github.com/SV-Ferdinand" target="_blank" rel="noopener noreferrer" class="py-1 text-ink underline decoration-rule hover:decoration-gold hover:text-golddark underline-offset-4 transition-colors">
-                    GitHub ↗
-                  </a>
-                  <span class="px-2 py-0.5 border border-dashed border-rulestrong text-[10px] text-muted">
-                    LinkedIn · Add URL
-                  </span>
-                  <a href="https://www.instagram.com/sv.ferdinand/" target="_blank" rel="noopener noreferrer" class="py-1 text-ink underline decoration-rule hover:decoration-gold hover:text-golddark underline-offset-4 transition-colors">
-                    Instagram ↗
-                  </a>
+                <h1 data-typewriter class="font-sans font-bold md:text-[44px] lg:text-[56px] tracking-[-0.035em] leading-[1.03] text-ink">
+                  Suta Viriya Ferdinand Oey
+                </h1>
+
+                <p class="font-sans font-semibold md:text-[22px] lg:text-[26px] tracking-[-0.02em] text-ink leading-[1.2]">
+                  Exploring AI. <span class="font-serif italic font-normal text-golddark md:text-[25px] lg:text-[30px]">Engineering Intelligent Systems.</span>
+                </p>
+              </div>
+
+              <!-- Secondary Narrative & Actions (Compact mobile rhythm without fragmented dividers; desktop hairline preserved) -->
+              <div class="space-y-4 md:space-y-5 md:pt-5 md:border-t md:border-rule/80">
+                <p class="text-justify-clean text-[13.5px] min-[390px]:text-[14px] md:text-[15px] text-slatewarm leading-[1.65] md:leading-[1.64] max-w-[56ch]">
+                  Artificial Intelligence undergraduate at Universitas Multimedia Nusantara interested in designing and building intelligent systems across AI, software engineering, and system architecture. I learn by building functional prototypes, connecting tools, and iterating on real technical problems.
+                </p>
+
+                <div class="flex flex-col md:flex-row md:flex-wrap md:items-center gap-3 md:gap-3">
+                  <div class="flex items-center gap-2.5 sm:gap-3">
+                    <a
+                      href="#work"
+                      data-home-anchor="#work"
+                      class="flex-1 md:flex-none justify-center px-4 sm:px-5 py-2.5 min-h-[42px] inline-flex items-center rounded-md bg-ink text-ivory font-mono text-[11px] uppercase tracking-wider hover:bg-golddark transition-colors"
+                    >
+                      Explore Projects →
+                    </a>
+                    <a
+                      href="#contact"
+                      data-home-anchor="#contact"
+                      class="justify-center px-5 md:px-4 py-2.5 min-h-[42px] inline-flex items-center rounded-md border border-rulestrong bg-paper/90 font-mono text-[11px] uppercase tracking-wider text-ink hover:border-golddark hover:text-golddark transition-colors"
+                    >
+                      Contact
+                    </a>
+                  </div>
+                  <div class="w-full md:w-auto flex flex-wrap items-center justify-between md:justify-start gap-x-4 gap-y-1.5 pt-1 md:pt-0 md:pl-2 font-mono text-xs">
+                    <a href="https://github.com/SV-Ferdinand" target="_blank" rel="noopener noreferrer" class="py-1 text-ink underline decoration-rule hover:decoration-gold hover:text-golddark underline-offset-4 transition-colors">
+                      GitHub ↗
+                    </a>
+                    <span class="px-2 py-0.5 border border-dashed border-rulestrong text-[10px] text-muted">
+                      LinkedIn · Add URL
+                    </span>
+                    <a href="https://www.instagram.com/sv.ferdinand/" target="_blank" rel="noopener noreferrer" class="py-1 text-ink underline decoration-rule hover:decoration-gold hover:text-golddark underline-offset-4 transition-colors">
+                      Instagram ↗
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
         </div>
+
+        <!-- Bottom Hero Viewport Anchor Rail (Frames Full-Screen Opening Composition) -->
+        <div class="w-full max-w-sheet mx-auto px-5 sm:px-8">
+          <div class="pt-2.5 sm:pt-3 border-t border-rule/80 flex items-center justify-between gap-3 font-mono text-[9.5px] sm:text-[10px] uppercase tracking-[0.11em] text-muted">
+            <span class="truncate">AI Agents · LLM Engineering · Applied ML · System Architecture</span>
+            <a href="#work" data-home-anchor="#work" class="shrink-0 text-ink hover:text-golddark transition-colors font-bold">
+              02 Works ↓
+            </a>
+          </div>
+        </div>
       </section>
 
-      <!-- 02 · SELECTED WORK — EDITORIAL COVER FLOW × TYPOGRAPHIC PROJECT INDEX -->
-      <section id="work" class="viewport-section py-10 sm:py-12 lg:py-7 border-t border-rule/80 overflow-x-clip">
-        <div class="w-full max-w-sheet mx-auto px-5 sm:px-8 space-y-5 lg:space-y-5">
-          <header class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-3 border-b border-ink/85">
-            <div class="space-y-1">
-              <p class="font-mono text-[10.5px] sm:text-[11px] uppercase tracking-[0.14em] text-golddark">02 / Selected Works</p>
-              <h2 class="font-sans font-bold text-2xl sm:text-3xl lg:text-[34px] tracking-[-0.03em] leading-[1.06] text-ink">
+      <!-- 02 · SELECTED WORK — FITS CLEANLY IN ONE VIEWPORT -->
+      <section id="work" class="viewport-section pt-3.5 pb-5 sm:py-8 lg:py-5 border-t border-rule/80 overflow-x-clip">
+        <div class="w-full max-w-sheet mx-auto px-5 sm:px-8 space-y-3 sm:space-y-4 lg:space-y-4">
+          <header class="flex flex-col sm:flex-row sm:items-end justify-between gap-1 sm:gap-1.5 pb-2 sm:pb-2.5 border-b border-ink/85">
+            <div class="space-y-0.5">
+              <p class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-golddark">02 / Selected Works</p>
+              <h2 data-typewriter class="font-sans font-bold text-[22px] sm:text-3xl lg:text-[32px] tracking-[-0.03em] leading-[1.06] text-ink">
                 Systems &amp; <span class="font-serif italic font-normal text-golddark">engineered prototypes.</span>
               </h2>
             </div>
-            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
+            <div class="hidden sm:flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
               <span class="text-ink font-bold">04 Works</span>
               <span class="text-rulestrong">/</span>
               <span>Select to inspect</span>
             </div>
           </header>
 
-          <!-- Asymmetric Editorial Composition (Spacious Vertical on Mobile / ~34%-66% Desktop) -->
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start lg:items-center">
-            <!-- Left: Clean Typographic Project Index (Spacious Single-Column List on Mobile & Desktop) -->
-            <div class="lg:col-span-4 space-y-2 min-w-0">
-              <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.12em] text-muted pb-0.5">
+          <!-- Asymmetric Editorial Composition -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-5 lg:gap-9 items-start lg:items-center">
+            <!-- Left: Clean Typographic Project Index -->
+            <div class="lg:col-span-4 space-y-1 sm:space-y-1.5 min-w-0">
+              <div class="flex items-center justify-between font-mono text-[9.5px] sm:text-[10px] uppercase tracking-[0.12em] text-muted pb-0.5">
                 <span>Project Index</span>
                 <span class="hidden lg:inline">↑ / ↓ Keys</span>
-                <span class="lg:hidden">Tap a project</span>
+                <span class="lg:hidden">Tap to preview</span>
               </div>
               <div
                 id="workIndexList"
@@ -264,12 +424,12 @@
       </section>
 
       <!-- 03 · EXPLORING — 3D SOLAR-SYSTEM TWO-RING ORBIT + COMPACT INSPECTOR -->
-      <section id="exploring" class="viewport-section py-10 sm:py-14 lg:py-10 border-t border-rule/80 overflow-x-clip">
-        <div class="w-full max-w-sheet mx-auto px-5 sm:px-8 space-y-6 sm:space-y-8">
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4">
-            <div>
-              <p class="font-mono text-[10.5px] sm:text-[11px] uppercase tracking-[0.14em] text-golddark mb-1.5">03 / Exploring</p>
-              <h2 class="font-sans font-bold text-2xl sm:text-4xl tracking-[-0.03em] text-ink">
+      <section id="exploring" class="viewport-section pt-3.5 pb-5 sm:py-8 lg:py-6 border-t border-rule/80 overflow-x-clip">
+        <div class="w-full max-w-sheet mx-auto px-5 sm:px-8 space-y-3 sm:space-y-5 lg:space-y-6">
+          <div class="flex flex-row items-end justify-between gap-2.5 sm:gap-4">
+            <div class="min-w-0">
+              <p class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-golddark mb-0.5 sm:mb-1">03 / Exploring</p>
+              <h2 data-typewriter class="font-sans font-bold text-[22px] sm:text-3xl lg:text-[34px] tracking-[-0.03em] leading-[1.08] text-ink">
                 Topics &amp; tools <span class="font-serif italic font-normal text-golddark">in orbit.</span>
               </h2>
             </div>
@@ -278,83 +438,83 @@
               id="pauseOrbitBtn"
               type="button"
               aria-pressed="false"
-              class="self-start sm:self-auto px-3.5 py-2 sm:py-1.5 rounded-md border border-rule bg-paper/90 font-mono text-[11px] text-slatewarm hover:border-golddark hover:text-ink transition-colors"
+              class="shrink-0 px-3 sm:px-3.5 py-1.5 rounded-md border border-rule bg-paper/90 font-mono text-[10px] sm:text-[11px] text-slatewarm hover:border-golddark hover:text-ink transition-colors"
             >
               Pause Orbit
             </button>
           </div>
 
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
-            <!-- Left: 3D Tilted Two-Ring Orbital Canvas (Expanded Mobile Space for Clear 3D Rings & Tap Targets) -->
-            <div class="lg:col-span-7 space-y-3 min-w-0">
-              <div id="orbitViewWrap" class="relative w-full h-[335px] sm:h-[385px] lg:h-[clamp(360px,52svh,440px)] border border-rule bg-paper/70 overflow-hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-5 lg:gap-9 items-center">
+            <!-- Left: 3D Tilted Two-Ring Orbital Canvas -->
+            <div class="lg:col-span-7 space-y-2 sm:space-y-2.5 min-w-0">
+              <div id="orbitViewWrap" class="relative w-full h-[255px] sm:h-[340px] lg:h-[clamp(310px,47svh,400px)] border border-rule bg-paper/70 overflow-hidden">
                 <canvas id="orbitCanvas" class="w-full h-full block touch-manipulation" aria-label="Interactive 3D two-ring solar-system orbital map of topics, tools, and AI+SYS core"></canvas>
-                <div class="pointer-events-none absolute top-2.5 sm:top-3 left-3 sm:left-3.5 right-3 sm:right-3.5 flex items-center justify-between gap-2 font-mono text-[9.5px] sm:text-[10px] text-muted">
-                  <span class="uppercase tracking-[0.08em] sm:tracking-[0.12em] truncate">Core: AI+SYS · Inner: Topics · Outer: Stack</span>
+                <div class="pointer-events-none absolute top-2 sm:top-3 left-2.5 sm:left-3.5 right-2.5 sm:right-3.5 flex items-center justify-between gap-2 font-mono text-[9px] sm:text-[10px] text-muted">
+                  <span class="uppercase tracking-[0.07em] sm:tracking-[0.12em] truncate">Core: AI+SYS · Inner: Topics · Outer: Stack</span>
                   <span class="hidden sm:inline shrink-0">Click AI+SYS to activate all</span>
                 </div>
-                <div class="pointer-events-none sm:hidden absolute bottom-2 left-3 right-3 flex items-center justify-between font-mono text-[9px] text-muted/90">
+                <div class="pointer-events-none sm:hidden absolute bottom-1.5 left-2.5 right-2.5 flex items-center justify-between font-mono text-[9px] text-muted/90">
                   <span>Tap topic or tool node</span>
                   <span class="text-golddark font-bold">Tap AI+SYS → All</span>
                 </div>
               </div>
 
               <!-- Keyboard & Touch-friendly core + topic switcher synced with orbit -->
-              <div id="orbitA11yTopics" class="flex flex-wrap items-center gap-x-2.5 sm:gap-x-4 gap-y-2 pt-0.5 font-mono text-[11px]" role="tablist" aria-label="Orbital core and topic nodes"></div>
+              <div id="orbitA11yTopics" class="flex flex-wrap items-center gap-1.5 sm:gap-x-3.5 sm:gap-y-2 pt-0.5 font-mono text-[10px] sm:text-[11px]" role="tablist" aria-label="Orbital core and topic nodes"></div>
             </div>
 
             <!-- Right (Desktop) / Dedicated Readout Panel (Mobile): Compact Editorial Inspector -->
-            <aside id="exploreToolDetail" class="lg:col-span-5 lg:min-h-[330px] border-t-2 border-t-gold pt-5 sm:pt-6 space-y-5 min-w-0" aria-live="polite"></aside>
+            <aside id="exploreToolDetail" class="lg:col-span-5 lg:min-h-[290px] border-t-2 border-t-gold pt-3 sm:pt-5 space-y-3 sm:space-y-4 min-w-0" aria-live="polite"></aside>
           </div>
         </div>
       </section>
 
-      <!-- 04 · RESEARCH & PUBLICATION (PRESERVED) -->
-      <section id="research" class="viewport-section py-10 sm:py-16 lg:py-12 border-t border-rule/80">
-        <div class="w-full max-w-sheet mx-auto px-5 sm:px-8 space-y-5 sm:space-y-8">
+      <!-- 04 · RESEARCH & PUBLICATION -->
+      <section id="research" class="viewport-section pt-3.5 pb-5 sm:py-8 lg:py-6 border-t border-rule/80">
+        <div class="w-full max-w-sheet mx-auto px-5 sm:px-8 space-y-3 sm:space-y-6">
           <div>
-            <p class="font-mono text-[10.5px] sm:text-[11px] uppercase tracking-[0.14em] text-golddark mb-1.5 sm:mb-2">04 / Research &amp; Publication</p>
-            <h2 class="font-sans font-bold text-2xl sm:text-4xl tracking-[-0.03em] text-ink">
+            <p class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-golddark mb-0.5 sm:mb-1">04 / Research &amp; Publication</p>
+            <h2 data-typewriter class="font-sans font-bold text-[22px] sm:text-3xl lg:text-[34px] tracking-[-0.03em] leading-[1.08] text-ink">
               Academic <span class="font-serif italic font-normal text-golddark">research record.</span>
             </h2>
           </div>
 
-          <article class="sheet-editorial border-t-2 border-t-gold p-5 sm:p-10">
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6 md:gap-10">
+          <article class="sheet-editorial border-t-2 border-t-gold p-4 sm:p-7 lg:p-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-3.5 sm:gap-5 md:gap-8">
               <!-- Left Metadata Column -->
-              <aside class="md:col-span-3 grid grid-cols-2 md:grid-cols-1 gap-3.5 sm:gap-4 md:gap-5 pb-4 sm:pb-5 md:pb-0 border-b md:border-b-0 md:border-r border-rule md:pr-6">
+              <aside class="md:col-span-3 grid grid-cols-2 md:grid-cols-1 gap-2.5 sm:gap-3.5 md:gap-4 pb-3 md:pb-0 border-b md:border-b-0 md:border-r border-rule md:pr-6">
                 <div>
-                  <span class="font-mono text-[10px] uppercase tracking-[0.12em] text-muted block mb-0.5 sm:mb-1">Year</span>
-                  <span class="font-mono text-xs font-bold text-ink">2026</span>
+                  <span class="font-mono text-[9.5px] sm:text-[10px] uppercase tracking-[0.12em] text-muted block mb-0.5">Year</span>
+                  <span class="font-mono text-[11.5px] sm:text-xs font-bold text-ink">2026</span>
                 </div>
                 <div>
-                  <span class="font-mono text-[10px] uppercase tracking-[0.12em] text-muted block mb-0.5 sm:mb-1">Publication</span>
-                  <span class="font-mono text-xs font-bold text-golddark">SINTA 3 Accredited Journal</span>
+                  <span class="font-mono text-[9.5px] sm:text-[10px] uppercase tracking-[0.12em] text-muted block mb-0.5">Publication</span>
+                  <span class="font-mono text-[11.5px] sm:text-xs font-bold text-golddark">SINTA 3 Accredited Journal</span>
                 </div>
                 <div>
-                  <span class="font-mono text-[10px] uppercase tracking-[0.12em] text-muted block mb-0.5 sm:mb-1">Official Authorship</span>
-                  <span class="font-mono text-xs font-bold text-ink">Second Author</span>
+                  <span class="font-mono text-[9.5px] sm:text-[10px] uppercase tracking-[0.12em] text-muted block mb-0.5">Official Authorship</span>
+                  <span class="font-mono text-[11.5px] sm:text-xs font-bold text-ink">Second Author</span>
                 </div>
                 <div>
-                  <span class="font-mono text-[10px] uppercase tracking-[0.12em] text-muted block mb-0.5 sm:mb-1">Team Role</span>
-                  <span class="font-mono text-xs text-slatewarm">Research Team Leader</span>
+                  <span class="font-mono text-[9.5px] sm:text-[10px] uppercase tracking-[0.12em] text-muted block mb-0.5">Team Role</span>
+                  <span class="font-mono text-[11.5px] sm:text-xs text-slatewarm">Research Team Leader</span>
                 </div>
               </aside>
 
               <!-- Right Content Column -->
-              <div class="md:col-span-9 space-y-4 sm:space-y-6">
-                <h3 class="font-serif text-[21px] sm:text-[31px] leading-[1.24] text-ink">
+              <div class="md:col-span-9 space-y-3 sm:space-y-4">
+                <h3 class="font-serif text-[19px] sm:text-[27px] lg:text-[28px] leading-[1.2] sm:leading-[1.22] text-ink">
                   “The Impact of Status-Free Relationships on the Academic Achievement of 12th Grade Students at Atisa Dipamkara High School in the 2025/2026 Academic Year”
                 </h3>
 
-                <div class="space-y-2.5 sm:space-y-3">
-                  <span class="font-mono text-[10px] uppercase tracking-[0.12em] text-golddark font-bold block">My Research Contributions</span>
-                  <ul class="space-y-1.5 sm:space-y-2 text-[13.5px] sm:text-sm text-slatewarm leading-relaxed">
-                    <li class="flex items-start gap-2.5"><span class="text-gold font-bold">•</span><span>Research team leadership and milestone coordination across the study.</span></li>
-                    <li class="flex items-start gap-2.5"><span class="text-gold font-bold">•</span><span>Organized data collection activities with 12th-grade student respondents.</span></li>
-                    <li class="flex items-start gap-2.5"><span class="text-gold font-bold">•</span><span>Managed and processed collected research data.</span></li>
-                    <li class="flex items-start gap-2.5"><span class="text-gold font-bold">•</span><span>Connected qualitative interview interpretations with students’ academic performance records.</span></li>
-                    <li class="flex items-start gap-2.5"><span class="text-gold font-bold">•</span><span>Contributed to qualitative and quantitative data analysis and interpretation.</span></li>
+                <div class="space-y-1.5 sm:space-y-2">
+                  <span class="font-mono text-[9.5px] sm:text-[10px] uppercase tracking-[0.12em] text-golddark font-bold block">My Research Contributions</span>
+                  <ul class="space-y-1 sm:space-y-1.5 text-[12.5px] sm:text-sm text-slatewarm leading-[1.48] sm:leading-relaxed">
+                    <li class="flex items-start gap-2.5"><span class="text-gold font-bold">•</span><span class="text-justify-clean">Research team leadership and milestone coordination across the study.</span></li>
+                    <li class="flex items-start gap-2.5"><span class="text-gold font-bold">•</span><span class="text-justify-clean">Organized data collection activities with 12th-grade student respondents.</span></li>
+                    <li class="flex items-start gap-2.5"><span class="text-gold font-bold">•</span><span class="text-justify-clean">Managed and processed collected research data.</span></li>
+                    <li class="flex items-start gap-2.5"><span class="text-gold font-bold">•</span><span class="text-justify-clean">Connected qualitative interview interpretations with students’ academic performance records.</span></li>
+                    <li class="flex items-start gap-2.5"><span class="text-gold font-bold">•</span><span class="text-justify-clean">Contributed to qualitative and quantitative data analysis and interpretation.</span></li>
                   </ul>
                 </div>
 
@@ -364,17 +524,17 @@
                     type="button"
                     id="toggleAbstractBtn"
                     aria-expanded="false"
-                    class="w-full min-h-[44px] px-4 py-3 flex items-center justify-between gap-3 font-mono text-xs text-ink hover:bg-ivory transition-colors"
+                    class="w-full min-h-[42px] px-4 py-2.5 flex items-center justify-between gap-3 font-mono text-xs text-ink hover:bg-ivory transition-colors"
                   >
                     <span class="uppercase tracking-[0.1em] font-bold text-left">Publication Abstract</span>
                     <span id="abstractToggleLabel" class="text-golddark font-bold shrink-0">Expand +</span>
                   </button>
                   <div id="abstractPanel" class="hidden px-4 pb-4 pt-3 border-t border-rule fade-up bg-paper/70">
-                    <p id="abstractText" class="text-[13.5px] sm:text-sm text-slatewarm leading-relaxed"></p>
+                    <p id="abstractText" class="text-justify-clean text-[13.5px] sm:text-sm text-slatewarm leading-relaxed"></p>
                   </div>
                 </div>
 
-                <div class="pt-1 font-mono text-xs">
+                <div class="pt-0.5 font-mono text-xs">
                   <a href="https://doi.org/10.59188/eduvest.v6i6.53229" target="_blank" rel="noopener noreferrer" class="inline-block py-1 text-ink underline decoration-ink/60 hover:decoration-gold hover:text-golddark underline-offset-4 break-all transition-colors">
                     DOI: 10.59188/eduvest.v6i6.53229 ↗
                   </a>
@@ -385,89 +545,89 @@
         </div>
       </section>
 
-      <!-- 05 · LEADERSHIP & EDUCATION (PRESERVED) -->
-      <section id="campus" class="viewport-section py-10 sm:py-16 lg:py-12 border-t border-rule/80">
-        <div class="w-full max-w-sheet mx-auto px-5 sm:px-8 space-y-5 sm:space-y-8">
+      <!-- 05 · LEADERSHIP & EDUCATION -->
+      <section id="campus" class="viewport-section pt-3.5 pb-5 sm:py-8 lg:py-6 border-t border-rule/80">
+        <div class="w-full max-w-sheet mx-auto px-5 sm:px-8 space-y-3 sm:space-y-6">
           <div>
-            <p class="font-mono text-[10.5px] sm:text-[11px] uppercase tracking-[0.14em] text-golddark mb-1.5 sm:mb-2">05 / Leadership &amp; Education</p>
-            <h2 class="font-sans font-bold text-2xl sm:text-4xl tracking-[-0.03em] text-ink">
+            <p class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-golddark mb-0.5 sm:mb-1">05 / Leadership &amp; Education</p>
+            <h2 data-typewriter class="font-sans font-bold text-[22px] sm:text-3xl lg:text-[34px] tracking-[-0.03em] leading-[1.08] text-ink">
               Campus service &amp; <span class="font-serif italic font-normal text-golddark">academic foundation.</span>
             </h2>
           </div>
 
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-stretch">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-5 items-stretch">
             <!-- Left Card: Campus Leadership -->
-            <div class="lg:col-span-7 sheet-editorial p-5 sm:p-8 flex flex-col justify-between gap-5 sm:gap-6">
-              <div class="space-y-3.5 sm:space-y-4">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <span class="font-mono text-[10px] uppercase tracking-[0.12em] text-golddark font-bold">Campus Leadership</span>
-                  <span class="px-2.5 sm:px-3 py-1 rounded-md border border-dashed border-rulestrong bg-ivory/70 font-mono text-[9.5px] sm:text-[10px] text-slatewarm">Recently Appointed · Planned Term</span>
+            <div class="lg:col-span-7 sheet-editorial p-4 sm:p-6 lg:p-7 flex flex-col justify-between gap-3 sm:gap-5">
+              <div class="space-y-2 sm:space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-1.5 sm:gap-2">
+                  <span class="font-mono text-[9.5px] sm:text-[10px] uppercase tracking-[0.12em] text-golddark font-bold">Campus Leadership</span>
+                  <span class="px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md border border-dashed border-rulestrong bg-ivory/70 font-mono text-[9px] sm:text-[10px] text-slatewarm">Recently Appointed · Planned Term</span>
                 </div>
 
-                <div class="space-y-1">
-                  <h3 class="font-sans font-bold text-xl sm:text-2xl text-ink">Academic Coordinator</h3>
-                  <p class="font-mono text-[11px] sm:text-xs text-golddark leading-relaxed">HIMSI — Himpunan Mahasiswa Sistem Informasi UMN · Gen XVII (2027)</p>
+                <div class="space-y-0.5">
+                  <h3 class="font-sans font-bold text-lg sm:text-2xl text-ink">Academic Coordinator</h3>
+                  <p class="font-mono text-[10.5px] sm:text-xs text-golddark leading-snug sm:leading-relaxed">HIMSI — Himpunan Mahasiswa Sistem Informasi UMN · Gen XVII (2027)</p>
                 </div>
 
-                <p class="text-[13.5px] sm:text-sm text-slatewarm leading-relaxed">
+                <p class="text-justify-clean text-[12.5px] sm:text-sm text-slatewarm leading-snug sm:leading-relaxed">
                   Newly appointed for the Gen XVII (2027) term. The program areas below represent planned responsibilities and have not yet been executed.
                 </p>
               </div>
 
-              <div class="space-y-2.5 sm:space-y-3">
-                <span class="font-mono text-[10px] uppercase tracking-[0.12em] text-muted block">Planned Program Areas</span>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
-                  <div class="p-3 sm:p-3.5 rounded-lg border border-rule bg-ivory/50 space-y-0.5 sm:space-y-1">
-                    <span class="font-mono text-[11px] font-bold text-golddark block">01 · Company Visit</span>
-                    <span class="text-xs text-slatewarm block">Planned industry exposure initiative</span>
+              <div class="space-y-1.5 sm:space-y-2">
+                <span class="font-mono text-[9.5px] sm:text-[10px] uppercase tracking-[0.12em] text-muted block">Planned Program Areas</span>
+                <div class="grid grid-cols-2 gap-2 sm:gap-2.5">
+                  <div class="p-2 sm:p-3 rounded-lg border border-rule bg-ivory/50 space-y-0.5">
+                    <span class="font-mono text-[10px] sm:text-[11px] font-bold text-golddark block">01 · Company Visit</span>
+                    <span class="text-[11px] sm:text-xs text-slatewarm leading-snug block">Planned industry exposure initiative</span>
                   </div>
-                  <div class="p-3 sm:p-3.5 rounded-lg border border-rule bg-ivory/50 space-y-0.5 sm:space-y-1">
-                    <span class="font-mono text-[11px] font-bold text-golddark block">02 · Studi Banding</span>
-                    <span class="text-xs text-slatewarm block">Planned inter-campus comparative study</span>
+                  <div class="p-2 sm:p-3 rounded-lg border border-rule bg-ivory/50 space-y-0.5">
+                    <span class="font-mono text-[10px] sm:text-[11px] font-bold text-golddark block">02 · Studi Banding</span>
+                    <span class="text-[11px] sm:text-xs text-slatewarm leading-snug block">Planned inter-campus comparative study</span>
                   </div>
-                  <div class="p-3 sm:p-3.5 rounded-lg border border-rule bg-ivory/50 space-y-0.5 sm:space-y-1">
-                    <span class="font-mono text-[11px] font-bold text-golddark block">03 · Bimble SI</span>
-                    <span class="text-xs text-slatewarm block">Planned academic peer-tutoring program</span>
+                  <div class="p-2 sm:p-3 rounded-lg border border-rule bg-ivory/50 space-y-0.5">
+                    <span class="font-mono text-[10px] sm:text-[11px] font-bold text-golddark block">03 · Bimble SI</span>
+                    <span class="text-[11px] sm:text-xs text-slatewarm leading-snug block">Planned academic peer-tutoring program</span>
                   </div>
-                  <div class="p-3 sm:p-3.5 rounded-lg border border-rule bg-ivory/50 space-y-0.5 sm:space-y-1">
-                    <span class="font-mono text-[11px] font-bold text-golddark block">04 · SI Showcase</span>
-                    <span class="text-xs text-slatewarm block">Planned student work exhibition</span>
+                  <div class="p-2 sm:p-3 rounded-lg border border-rule bg-ivory/50 space-y-0.5">
+                    <span class="font-mono text-[10px] sm:text-[11px] font-bold text-golddark block">04 · SI Showcase</span>
+                    <span class="text-[11px] sm:text-xs text-slatewarm leading-snug block">Planned student work exhibition</span>
                   </div>
-                  <div class="p-3 sm:p-3.5 rounded-lg border border-rule bg-ivory/50 space-y-0.5 sm:space-y-1 sm:col-span-2 lg:col-span-1">
-                    <span class="font-mono text-[11px] font-bold text-golddark block">05 · InformaSI</span>
-                    <span class="text-xs text-slatewarm block">Planned academic &amp; tech information sharing</span>
+                  <div class="p-2 sm:p-3 rounded-lg border border-rule bg-ivory/50 space-y-0.5 col-span-2 lg:col-span-1">
+                    <span class="font-mono text-[10px] sm:text-[11px] font-bold text-golddark block">05 · InformaSI</span>
+                    <span class="text-[11px] sm:text-xs text-slatewarm leading-snug block">Planned academic &amp; tech information sharing</span>
                   </div>
                 </div>
               </div>
             </div>
 
             <!-- Right Card: Education -->
-            <div class="lg:col-span-5 sheet-editorial border-t-2 border-t-gold p-5 sm:p-8 flex flex-col justify-between gap-5 sm:gap-6">
-              <div class="space-y-5 sm:space-y-6">
-                <div class="flex items-center justify-between gap-2 pb-3 border-b border-rule font-mono text-[10px] uppercase tracking-[0.12em]">
+            <div class="lg:col-span-5 sheet-editorial border-t-2 border-t-gold p-4 sm:p-6 lg:p-7 flex flex-col justify-between gap-3 sm:gap-5">
+              <div class="space-y-3 sm:space-y-5">
+                <div class="flex items-center justify-between gap-2 pb-2 sm:pb-2.5 border-b border-rule font-mono text-[9.5px] sm:text-[10px] uppercase tracking-[0.12em]">
                   <span class="text-golddark font-bold">Education</span>
                   <span class="text-muted">Tangerang, Indonesia</span>
                 </div>
 
-                <div class="space-y-1.5">
-                  <h3 class="font-sans font-bold text-xl sm:text-2xl leading-snug text-ink">Universitas Multimedia Nusantara</h3>
-                  <p class="text-[13.5px] sm:text-sm text-slatewarm">Undergraduate Program in Artificial Intelligence</p>
+                <div class="space-y-0.5 sm:space-y-1">
+                  <h3 class="font-sans font-bold text-lg sm:text-2xl leading-snug text-ink">Universitas Multimedia Nusantara</h3>
+                  <p class="text-[12.5px] sm:text-sm text-slatewarm">Undergraduate Program in Artificial Intelligence</p>
                 </div>
 
-                <div class="p-4 sm:p-5 rounded-lg bg-ivory/75 border border-rule space-y-2">
-                  <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.1em]">
+                <div class="p-3.5 sm:p-5 rounded-lg bg-ivory/75 border border-rule space-y-1 sm:space-y-1.5">
+                  <div class="flex items-center justify-between font-mono text-[9.5px] sm:text-[10px] uppercase tracking-[0.1em]">
                     <span class="text-muted">Cumulative GPA</span>
                     <span class="text-golddark font-bold">Scale / 4.00</span>
                   </div>
                   <div class="flex items-baseline gap-1.5">
-                    <span id="gpaReadout" class="font-sans font-bold text-3xl text-ink">TBA</span>
-                    <span class="font-mono text-sm text-muted">/ 4.00</span>
+                    <span id="gpaReadout" class="font-sans font-bold text-2xl sm:text-3xl text-ink">TBA</span>
+                    <span class="font-mono text-xs sm:text-sm text-muted">/ 4.00</span>
                   </div>
-                  <p class="text-xs text-slatewarm">Will be updated once official semester grades are finalized.</p>
+                  <p class="text-justify-clean text-[11.5px] sm:text-xs text-slatewarm">Will be updated once official semester grades are finalized.</p>
                 </div>
               </div>
 
-              <div class="pt-4 border-t border-rule flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.1em]">
+              <div class="pt-2.5 sm:pt-3.5 border-t border-rule flex items-center justify-between gap-2 font-mono text-[9.5px] sm:text-[10px] uppercase tracking-[0.1em]">
                 <span class="text-muted">Status: Undergraduate</span>
                 <span class="text-golddark font-bold">Artificial Intelligence</span>
               </div>
@@ -476,63 +636,63 @@
         </div>
       </section>
 
-      <!-- 06 · CONTACT — INTERACTIVE TERMINAL (PRESERVED) -->
-      <section id="contact" class="viewport-section py-10 sm:py-16 lg:py-12 border-t border-rule/80">
-        <div class="w-full max-w-sheet mx-auto px-5 sm:px-8 space-y-5 sm:space-y-8">
+      <!-- 06 · CONTACT — INTERACTIVE TERMINAL (FITS WITH FOOTER IN FINAL SCREEN) -->
+      <section id="contact" class="viewport-section-last pt-3.5 pb-5 sm:py-8 lg:py-6 border-t border-rule/80">
+        <div class="w-full max-w-sheet mx-auto px-5 sm:px-8 space-y-3 sm:space-y-6">
           <div>
-            <p class="font-mono text-[10.5px] sm:text-[11px] uppercase tracking-[0.14em] text-golddark mb-1.5 sm:mb-2">06 / Contact</p>
-            <h2 class="font-sans font-bold text-2xl sm:text-4xl tracking-[-0.03em] text-ink">
+            <p class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-golddark mb-0.5 sm:mb-1">06 / Contact</p>
+            <h2 data-typewriter class="font-sans font-bold text-[22px] sm:text-3xl lg:text-[34px] tracking-[-0.03em] leading-[1.08] text-ink">
               Open for collaboration &amp; <span class="font-serif italic font-normal text-golddark">conversation.</span>
             </h2>
           </div>
 
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-5 items-start">
             <!-- Click-Driven Terminal -->
             <div class="lg:col-span-7 rounded-2xl border border-ink bg-ink text-ivory shadow-sm overflow-hidden">
-              <div class="px-4 py-3 border-b border-white/10 flex items-center justify-between gap-2 font-mono text-[10px]">
+              <div class="px-3.5 sm:px-4 py-2 sm:py-2.5 border-b border-white/10 flex items-center justify-between gap-2 font-mono text-[10px]">
                 <div class="flex items-center gap-2 min-w-0">
                   <span class="w-2 h-2 rounded-full bg-gold shrink-0"></span>
                   <span class="text-ivory/80 truncate">svfo@umn:~ — tap any command</span>
                 </div>
-                <button type="button" data-term-cmd="clear" class="px-2 py-1 text-ivory/60 hover:text-gold transition-colors shrink-0">clear</button>
+                <button type="button" data-term-cmd="clear" class="px-2 py-0.5 text-ivory/60 hover:text-gold transition-colors shrink-0">clear</button>
               </div>
 
-              <div id="terminalOutput" class="p-4 sm:p-5 font-mono text-[11.5px] sm:text-xs space-y-3 min-h-[160px] sm:min-h-[195px] max-h-[230px] sm:max-h-[260px] overflow-y-auto leading-relaxed"></div>
+              <div id="terminalOutput" class="p-3.5 sm:p-5 font-mono text-[11px] sm:text-xs space-y-2.5 sm:space-y-3 min-h-[115px] sm:min-h-[180px] max-h-[155px] sm:max-h-[235px] overflow-y-auto leading-relaxed"></div>
 
-              <div class="px-3.5 sm:px-4 py-3 border-t border-white/10 bg-white/[0.03] flex flex-wrap gap-2">
-                <button type="button" data-term-cmd="whoami" class="px-3 py-1.5 sm:py-1 rounded-full border border-white/20 font-mono text-[11px] text-ivory hover:border-gold hover:text-gold transition-colors">$ whoami</button>
-                <button type="button" data-term-cmd="email" class="px-3 py-1.5 sm:py-1 rounded-full border border-white/20 font-mono text-[11px] text-ivory hover:border-gold hover:text-gold transition-colors">$ contact --email</button>
-                <button type="button" data-term-cmd="links" class="px-3 py-1.5 sm:py-1 rounded-full border border-white/20 font-mono text-[11px] text-ivory hover:border-gold hover:text-gold transition-colors">$ links --profiles</button>
-                <button type="button" data-term-cmd="status" class="px-3 py-1.5 sm:py-1 rounded-full border border-white/20 font-mono text-[11px] text-ivory hover:border-gold hover:text-gold transition-colors">$ status --collab</button>
+              <div class="px-3 sm:px-4 py-2.5 sm:py-3 border-t border-white/10 bg-white/[0.03] flex flex-wrap gap-1.5 sm:gap-2">
+                <button type="button" data-term-cmd="whoami" class="px-2.5 sm:px-3 py-1 rounded-full border border-white/20 font-mono text-[10.5px] sm:text-[11px] text-ivory hover:border-gold hover:text-gold transition-colors">$ whoami</button>
+                <button type="button" data-term-cmd="email" class="px-2.5 sm:px-3 py-1 rounded-full border border-white/20 font-mono text-[10.5px] sm:text-[11px] text-ivory hover:border-gold hover:text-gold transition-colors">$ contact --email</button>
+                <button type="button" data-term-cmd="links" class="px-2.5 sm:px-3 py-1 rounded-full border border-white/20 font-mono text-[10.5px] sm:text-[11px] text-ivory hover:border-gold hover:text-gold transition-colors">$ links --profiles</button>
+                <button type="button" data-term-cmd="status" class="px-2.5 sm:px-3 py-1 rounded-full border border-white/20 font-mono text-[10.5px] sm:text-[11px] text-ivory hover:border-gold hover:text-gold transition-colors">$ status --collab</button>
               </div>
             </div>
 
             <!-- Accessible Direct Actions -->
-            <div class="lg:col-span-5 sheet p-5 sm:p-6 space-y-4 sm:space-y-5">
-              <div class="space-y-1">
-                <span class="font-mono text-[10px] uppercase tracking-wider text-golddark font-bold">Direct Channels</span>
-                <p class="text-[13.5px] sm:text-sm text-slatewarm">Open to project discussions, technical experiments, and learning collaborations.</p>
+            <div class="lg:col-span-5 sheet p-4 sm:p-6 space-y-3 sm:space-y-4">
+              <div class="space-y-0.5 sm:space-y-1">
+                <span class="font-mono text-[9.5px] sm:text-[10px] uppercase tracking-wider text-golddark font-bold">Direct Channels</span>
+                <p class="text-justify-clean text-[12.5px] sm:text-sm text-slatewarm leading-snug sm:leading-relaxed">Open to project discussions, technical experiments, and learning collaborations.</p>
               </div>
 
-              <div class="space-y-2.5">
-                <button type="button" data-copy-email="true" class="w-full min-h-[44px] px-4 sm:px-5 py-3 rounded-xl bg-ink text-ivory font-mono text-[11.5px] sm:text-xs text-left flex items-center justify-between gap-2 hover:bg-golddark transition-colors">
+              <div class="space-y-2 sm:space-y-2.5">
+                <button type="button" data-copy-email="true" class="w-full min-h-[40px] sm:min-h-[42px] px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl bg-ink text-ivory font-mono text-[11px] sm:text-xs text-left flex items-center justify-between gap-2 hover:bg-golddark transition-colors">
                   <span class="truncate">ferdinand72389@gmail.com</span>
                   <span class="text-gold text-[10px] shrink-0">COPY</span>
                 </button>
-                <a href="mailto:ferdinand72389@gmail.com" class="w-full min-h-[44px] px-4 sm:px-5 py-2.5 rounded-xl border border-rulestrong bg-paper font-mono text-xs text-ink flex items-center justify-between hover:border-golddark hover:text-golddark transition-colors">
+                <a href="mailto:ferdinand72389@gmail.com" class="w-full min-h-[40px] sm:min-h-[42px] px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl border border-rulestrong bg-paper font-mono text-[11px] sm:text-xs text-ink flex items-center justify-between hover:border-golddark hover:text-golddark transition-colors">
                   <span>Open Email Client</span>
                   <span>↗</span>
                 </a>
               </div>
 
-              <div class="pt-3 border-t border-rule grid grid-cols-2 gap-2 font-mono text-xs">
-                <a href="https://github.com/SV-Ferdinand" target="_blank" rel="noopener noreferrer" class="min-h-[42px] px-3.5 py-2.5 rounded-xl border border-rule bg-ivory text-ink hover:border-golddark hover:text-golddark transition-colors flex items-center justify-between">
+              <div class="pt-2.5 sm:pt-3 border-t border-rule grid grid-cols-2 gap-2 font-mono text-[11px] sm:text-xs">
+                <a href="https://github.com/SV-Ferdinand" target="_blank" rel="noopener noreferrer" class="min-h-[38px] sm:min-h-[40px] px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-xl border border-rule bg-ivory text-ink hover:border-golddark hover:text-golddark transition-colors flex items-center justify-between">
                   <span>GitHub</span><span>↗</span>
                 </a>
-                <a href="https://www.instagram.com/sv.ferdinand/" target="_blank" rel="noopener noreferrer" class="min-h-[42px] px-3.5 py-2.5 rounded-xl border border-rule bg-ivory text-ink hover:border-golddark hover:text-golddark transition-colors flex items-center justify-between">
+                <a href="https://www.instagram.com/sv.ferdinand/" target="_blank" rel="noopener noreferrer" class="min-h-[38px] sm:min-h-[40px] px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-xl border border-rule bg-ivory text-ink hover:border-golddark hover:text-golddark transition-colors flex items-center justify-between">
                   <span>Instagram</span><span>↗</span>
                 </a>
-                <span class="col-span-2 min-h-[42px] px-3.5 py-2.5 rounded-xl border border-dashed border-rulestrong bg-paper text-muted flex items-center justify-between">
+                <span class="col-span-2 min-h-[38px] sm:min-h-[40px] px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-xl border border-dashed border-rulestrong bg-paper text-muted flex items-center justify-between">
                   <span>LinkedIn</span><span class="text-[10px]">ADD URL</span>
                 </span>
               </div>
@@ -545,17 +705,17 @@
     <!-- =======================================================================
          VIEW B: DEDICATED PROJECT PAGE (OPENS WHEN ANY PROJECT IS INSPECTED)
          ======================================================================= -->
-    <div id="projectView" class="hidden min-h-screen pb-24 fade-up">
-      <div class="sticky top-16 z-30 bg-ivory/92 backdrop-blur-md border-b border-rule">
+    <div id="projectView" class="hidden min-h-screen pb-24">
+      <div class="sticky top-16 z-30 bg-ivory border-b border-rule shadow-[0_2px_10px_rgba(21,20,18,0.04)]">
         <div class="max-w-sheet mx-auto px-5 sm:px-8 h-12 flex items-center justify-between gap-4 font-mono text-xs">
-          <button type="button" data-go-home="true" class="inline-flex items-center gap-2 text-ink hover:text-golddark transition-colors font-bold">
+          <button type="button" data-go-home="true" class="inline-flex items-center gap-2 py-2 text-ink hover:text-golddark transition-colors font-bold shrink-0">
             ← Back to Portfolio
           </button>
           <span id="projectViewCrumb" class="text-muted text-[11px] truncate"></span>
         </div>
       </div>
 
-      <article id="projectViewBody" class="max-w-sheet mx-auto px-5 sm:px-8 pt-10 sm:pt-14 space-y-10"></article>
+      <article id="projectViewBody" class="max-w-sheet mx-auto px-5 sm:px-8 pt-7 sm:pt-12 space-y-8 sm:space-y-10 fade-up"></article>
     </div>
   </main>
 
@@ -563,7 +723,7 @@
        CLEAN FOOTER
        ========================================================================= -->
   <footer class="relative z-10 border-t border-rule/80 bg-ivory/90">
-    <div class="max-w-sheet mx-auto px-5 sm:px-8 py-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 font-mono text-[11px] text-muted">
+    <div class="max-w-sheet mx-auto px-5 sm:px-8 py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 font-mono text-[11px] text-muted">
       <p>© <span id="footerYear">2026</span> Suta Viriya Ferdinand Oey</p>
       <p>Universitas Multimedia Nusantara · Indonesia</p>
     </div>
@@ -590,6 +750,6 @@
   <!-- =========================================================================
        DATA & APPLICATION SCRIPT
        ========================================================================= -->
-  <script src="js/app.js"></script>
+  <script type="module" src="./js/app.js"></script>
 </body>
 </html>

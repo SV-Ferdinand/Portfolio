@@ -1,0 +1,108 @@
+    /* SVFO Neural Experience Introductory Overlay */
+    #svfoIntro {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background-color: #11100E;
+      color: #F9F7F2;
+      overflow: hidden;
+      transition: opacity 720ms cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 720ms cubic-bezier(0.22, 1, 0.36, 1),
+                  visibility 720ms linear;
+    }
+    #svfoIntro.intro-exiting {
+      opacity: 0;
+      transform: scale(1.02);
+      pointer-events: none;
+      visibility: hidden;
+    }
+    #svfoIntro.intro-done {
+      display: none !important;
+    }
+    .intro-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(249, 247, 242, 0.032) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(249, 247, 242, 0.032) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+    .intro-letter {
+      display: inline-block;
+      opacity: 0;
+      transform: translate3d(0, 14px, 0);
+      will-change: transform, opacity;
+      transition: opacity 480ms cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
+                  color 380ms ease;
+    }
+    .intro-letter.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+    .intro-letter.is-peak {
+      color: #F5EDD8;
+    }
+    @media (min-width: 768px) {
+      .intro-letter {
+        filter: blur(4px);
+        transition: opacity 520ms cubic-bezier(0.22, 1, 0.36, 1),
+                    transform 560ms cubic-bezier(0.22, 1, 0.36, 1),
+                    filter 520ms cubic-bezier(0.22, 1, 0.36, 1),
+                    color 420ms ease;
+      }
+      .intro-letter.is-visible {
+        filter: blur(0);
+      }
+      .intro-letter.is-peak {
+        text-shadow: 0 0 28px rgba(184, 142, 53, 0.36);
+      }
+    }
+    .intro-meta-reveal {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 480ms cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .intro-meta-reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .intro-loader-edge {
+      stroke: rgba(249, 247, 242, 0.16);
+      stroke-width: 1.25;
+      transition: stroke 320ms ease, stroke-width 320ms ease;
+    }
+    .intro-loader-edge.is-active {
+      stroke: #B88E35;
+      stroke-width: 1.75;
+    }
+    .intro-loader-node {
+      fill: #1A1815;
+      stroke: rgba(249, 247, 242, 0.28);
+      stroke-width: 1.3;
+      transition: fill 280ms ease, stroke 280ms ease, r 280ms ease;
+    }
+    .intro-loader-node.is-active {
+      fill: #B88E35;
+      stroke: #F5EDD8;
+      stroke-width: 1.6;
+    }
+    .intro-loader-halo {
+      fill: rgba(184, 142, 53, 0);
+      transition: fill 360ms ease;
+    }
+    .intro-loader-halo.is-active {
+      fill: rgba(184, 142, 53, 0.22);
+    }
+
+    .cover-plate {
+      transition: border-color 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .cover-plate:hover {
+      border-color: var(--gold);
+    }
+    .cover-preview-zoom {
+      transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .group:hover .cover-preview-zoom {
+      transform: scale(1.015);
+    }

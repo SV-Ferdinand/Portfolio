@@ -1,0 +1,23 @@
+    /* Clean one-viewport-per-section framing: top-aligned on mobile, vertically centered on desktop */
+    .viewport-section {
+      scroll-margin-top: 4rem;
+      min-height: calc(100vh - 4rem);
+      min-height: calc(100dvh - 4rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+    .viewport-section-last {
+      scroll-margin-top: 4rem;
+      min-height: calc(100vh - 4rem - 4.75rem);
+      min-height: calc(100dvh - 4rem - 4.75rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+    @media (min-width: 1024px) {
+      .viewport-section,
+      .viewport-section-last {
+        justify-content: center;
+      }
+    }
